@@ -1,14 +1,9 @@
-"use client";
-
-import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, Quote } from "lucide-react";
 import AnimateOnScroll from "@/app/components/AnimateOnScroll";
 
 export default function OurAlumni() {
-  const [currentPage, setCurrentPage] = useState(0);
-
   const alumniData = [
     {
       name: "Sudhanshu Dhankar",
@@ -49,148 +44,64 @@ export default function OurAlumni() {
     },
   ];
 
-  const itemsPerPage = 4;
-  const totalPages = Math.ceil(alumniData.length / itemsPerPage);
-  const currentAlumni = alumniData.slice(
-    currentPage * itemsPerPage,
-    (currentPage + 1) * itemsPerPage
-  );
-
   return (
-    <section id="alumni" className="w-full bg-white text-[#000000] py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-t border-[#D9D9D9]">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-start">
+    <section id="alumni" aria-labelledby="alumni-heading" className="w-full py-6 sm:py-8">
+      <div className="d-container">
+        <div className="d-panel px-4 py-10 sm:px-8 sm:py-12">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <AnimateOnScroll animation="fade-up" className="lg:col-span-6">
+              <span className="d-label">Proven network</span>
+              <h2 id="alumni-heading" className="type-display mt-4 text-[2.25rem] sm:text-5xl">Strong alumni base</h2>
+            </AnimateOnScroll>
+            <AnimateOnScroll animation="fade-up" delay={100} className="lg:col-span-6">
+              <p className="text-[0.9375rem] leading-relaxed text-[#525252]">
+                Derivion is building a growing network of market professionals, analysts, and traders who have taken their learning into real-world environments. From financial institutions to funded trading firms, our alumni carry forward the discipline, market insight, and practical thinking developed throughout their Derivion journey.
+              </p>
+            </AnimateOnScroll>
+          </div>
 
-          {/* ─── Left Sidebar: Title, Description & CTA ─── */}
-          <AnimateOnScroll animation="fade-right" duration={700} className="lg:col-span-4 space-y-4 sm:space-y-6 lg:sticky lg:top-28">
-            <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                Proven Network
-              </span>
-              <h2
-                className="text-3xl sm:text-4xl tracking-tight text-[#000000] leading-tight"
-                style={{ fontFamily: "var(--font-serif)" }}
+          <ul className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+            {alumniData.map((alumnus, i) => (
+              <AnimateOnScroll
+                as="li"
+                key={alumnus.name}
+                animation="fade-up"
+                delay={i * 100}
+                className="w-[85%] shrink-0 snap-start sm:w-auto"
               >
-                Strong <span className="font-semibold italic">Alumni</span> base
-              </h2>
-            </div>
-            <p className="text-[#111111] text-xs sm:text-sm md:text-base leading-relaxed font-normal">
-              Derivion is building a growing network of market professionals, analysts, and traders who have taken their learning into real-world environments. From financial institutions to funded trading firms, our alumni carry forward the discipline, market insight, and practical thinking developed throughout their Derivion journey.
+                <figure className="flex h-full flex-col rounded-[1.5rem] bg-[#F5F5F3] p-6 transition-colors duration-300 hover:bg-[#FCE7EE]">
+                  <span className="flex items-center justify-between">
+                    <Quote aria-hidden="true" className="h-6 w-6 fill-[#ED1654] text-[#ED1654]" />
+                    {alumnus.batch ? <span className="text-xs font-medium text-[#737373]">{alumnus.batch}</span> : null}
+                  </span>
+                  <blockquote className="mt-5 text-[0.9375rem] leading-relaxed text-[#262626]">
+                    {alumnus.quote}
+                  </blockquote>
+                  <figcaption className="mt-auto flex items-center gap-3 pt-8">
+                    <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#E4E4E2] ring-2 ring-white">
+                      <Image src={alumnus.photo} alt="" fill sizes="48px" className="object-cover object-top" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-semibold leading-tight">{alumnus.name}</span>
+                      <span className="mt-0.5 block text-sm text-[#737373]">
+                        {alumnus.role}
+                        {alumnus.company ? `, ${alumnus.company}` : ""}
+                      </span>
+                    </span>
+                  </figcaption>
+                </figure>
+              </AnimateOnScroll>
+            ))}
+          </ul>
 
-            </p>
-
-            <Link
-              href="/about"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-[#D6124B] hover:bg-[#B50F40] text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-md hover:shadow-lg active:scale-95"
-            >
-              <span>EXPLORE NETWORK</span>
-              <ArrowRight className="w-4 h-4" />
+          <AnimateOnScroll animation="fade-up" delay={200} className="mt-8 flex justify-center">
+            <Link href="/about" className="group inline-flex items-center gap-3 text-sm font-semibold">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-white transition-colors group-hover:bg-[#ED1654]">
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </span>
+              Explore network
             </Link>
           </AnimateOnScroll>
-
-          {/* ─── Right Side: Alumni Card Grid ─── */}
-          <AnimateOnScroll animation="fade-left" delay={150} duration={700} className="lg:col-span-8 space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {currentAlumni.map((alumnus, index) => {
-                return (
-                  <div
-                    key={index}
-                    className="group bg-white border border-[#E6E6E6] rounded-2xl overflow-hidden p-2.5 sm:p-3 transition-all duration-300 shadow-sm hover:border-[#D4D4D4]"
-                  >
-                    <div className="flex items-stretch gap-3 sm:gap-3.5">
-                      <div className="relative w-[42%] min-w-[42%] overflow-hidden rounded-xl border border-[#E6E6E6] bg-[#F3F3F3]">
-                        <Image
-                          src={alumnus.photo}
-                          alt={alumnus.name}
-                          fill
-                          sizes="(max-width: 640px) 42vw, (max-width: 1024px) 21vw, 16vw"
-                          className="object-cover object-center scale-105 group-hover:scale-110 transition-transform duration-500"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/0 to-transparent" />
-                      </div>
-
-                      <div className="flex-1 min-w-0 py-1 pr-1">
-                        <div className="flex items-center justify-between gap-2 mb-1.5">
-                          <h3 className="text-sm sm:text-base font-bold text-[#111111] tracking-tight leading-tight truncate">
-                            {alumnus.name}
-                          </h3>
-                          {alumnus.company ? (
-                            <span className="inline-flex items-center rounded-full border border-[#ED1654]/20 bg-[#D6124B]/5 px-1.5 py-0.5 text-[8px] uppercase tracking-[0.12em] text-[#C20F42] font-semibold whitespace-nowrap">
-                              {alumnus.company}
-                            </span>
-                          ) : null}
-                        </div>
-
-                        <p className="text-[11px] text-[#525252] font-medium italic mb-2">
-                          {alumnus.role}
-                          {alumnus.company ? `, ${alumnus.company}` : ""}
-                        </p>
-
-                        <p className="text-[10.5px] leading-relaxed text-[#525252] italic line-clamp-3">
-                          {alumnus.quote}
-                        </p>
-
-                        <div className="flex items-center justify-between pt-2.5 mt-2.5 border-t border-[#E6E6E6]">
-                          {alumnus.batch ? (
-                            <span className="inline-block px-2 py-1 rounded-md bg-[#F5F5F5] border border-[#E1E1E1] text-[9px] font-medium text-[#111111]">
-                              {alumnus.batch}
-                            </span>
-                          ) : null}
-                          <span className="ml-auto text-[9px] text-[#C20F42] font-medium flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#D6124B]" /> Verified Outcome
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* ─── Bottom Navigation & Pagination Indicators ─── */}
-            {totalPages > 1 && (
-              <div className="flex items-center justify-between pt-3 border-t border-[#D9D9D9]">
-                {/* Indicator Pills */}
-                <div className="flex items-center gap-2">
-                  {Array.from({ length: totalPages }).map((_, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setCurrentPage(idx)}
-                      className={`h-2 rounded-full transition-all duration-300 ${currentPage === idx
-                          ? "w-8 bg-[#D6124B]"
-                          : "w-2.5 bg-[#D9D9D9] hover:bg-[#737373]"
-                        }`}
-                      aria-label={`Go to page ${idx + 1}`}
-                    />
-                  ))}
-                </div>
-
-                {/* Slider Arrows */}
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() =>
-                      setCurrentPage((prev) => (prev > 0 ? prev - 1 : totalPages - 1))
-                    }
-                    className="w-10 h-10 rounded-full border border-[#D9D9D9] bg-white hover:bg-[#D9D9D9]/30 text-[#737373] hover:text-[#000000] flex items-center justify-center transition-all active:scale-95 shadow-sm"
-                    aria-label="Previous page"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() =>
-                      setCurrentPage((prev) => (prev < totalPages - 1 ? prev + 1 : 0))
-                    }
-                    className="w-10 h-10 rounded-full border border-[#D9D9D9] bg-white hover:bg-[#D9D9D9]/30 text-[#737373] hover:text-[#000000] flex items-center justify-center transition-all active:scale-95 shadow-sm"
-                    aria-label="Next page"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            )}
-
-          </AnimateOnScroll>
-
         </div>
       </div>
     </section>

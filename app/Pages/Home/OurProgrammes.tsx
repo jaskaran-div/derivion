@@ -3,61 +3,45 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Sparkles, BookOpen, Clock, Users } from "lucide-react";
-import { PROGRAMMES, programmeHref, newTabProps } from "@/app/data/programmes";
+import { ArrowUpRight, Clock, Users } from "lucide-react";
 import AnimateOnScroll from "@/app/components/AnimateOnScroll";
+import { PROGRAMMES, programmeHref, newTabProps } from "@/app/data/programmes";
 
 export default function OurProgrammes() {
   const [activeCategory, setActiveCategory] = useState("All");
 
   const categories = ["All", "Young Learners", "Adult Learners", "ISFT Awards", "ISFT Series", "ISFT Excellence"];
 
-  // Filter programmes based on active category selection
   const filteredProgrammes =
     activeCategory === "All"
       ? PROGRAMMES
       : PROGRAMMES.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="programmes" className="w-full bg-[#F9FAFB] text-[#111111] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-[#E5E7EB]">
-      <div className="max-w-7xl mx-auto space-y-8">
-        
-        {/* ─── Top Header & Category Filter Tabs ─── */}
-        <AnimateOnScroll animation="fade-up" duration={600} className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C20F42] flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#C20F42]" />
-              <span>Derivion Curriculum Catalogue</span>
-            </span>
-            <h2
-              className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#111111]"
-              style={{ fontFamily: "var(--font-serif)" }}
-            >
-              Our Featured <span className="italic font-normal text-[#C20F42]">Programmes</span>
+    <section id="programmes" aria-labelledby="programmes-heading" className="w-full py-6 text-black sm:py-8">
+      <div className="d-container"><div className="d-panel px-4 py-10 sm:px-8 sm:py-12">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <AnimateOnScroll animation="fade-up" className="max-w-2xl">
+            <span className="d-label">Derivion curriculum catalogue</span>
+            <h2 id="programmes-heading" className="type-display mt-4 text-[2.25rem] sm:text-5xl">
+              Our featured programmes
             </h2>
-            <p className="text-xs sm:text-sm text-[#6B7280]">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#525252]">
               Explore practitioner-crafted education calibrated for young minds, teenagers, and adult decision-makers.
             </p>
-          </div>
+          </AnimateOnScroll>
+          <AnimateOnScroll animation="fade-up" delay={150}>
+            <Link href="/programs" className="d-btn d-btn-dark">
+              View full catalogue
+            </Link>
+          </AnimateOnScroll>
+        </div>
 
-          <Link
-            href="/programs"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D6124B] hover:bg-[#B50F40] text-white text-xs sm:text-sm font-semibold transition-all shadow-sm shrink-0"
-          >
-            <span>View Full Catalogue</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </AnimateOnScroll>
-
-        {/* ─── Interactive Filter Tabs ─── */}
-        <AnimateOnScroll
-          as="div"
-          animation="fade-up"
-          delay={100}
-          duration={600}
-          className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 pt-1 border-b border-[#E5E7EB]"
+        {/* Category filter: segmented pill */}
+        <div
           role="group"
           aria-label="Filter featured programmes by category"
+          className="no-scrollbar mt-8 flex w-full gap-1 overflow-x-auto rounded-full bg-[#F5F5F3] p-1.5 sm:w-max"
         >
           {categories.map((category) => {
             const isActive = activeCategory === category;
@@ -67,108 +51,82 @@ export default function OurProgrammes() {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveCategory(category)}
-                className={`px-5 py-2 text-xs sm:text-sm font-semibold rounded-full transition-all duration-200 shrink-0 ${
-                  isActive
-                    ? "bg-[#111111] text-white shadow-sm"
-                    : "bg-white text-[#4B5563] hover:text-[#111111] border border-[#E5E7EB] hover:bg-[#F3F4F6]"
+                className={`h-10 shrink-0 rounded-full px-5 text-sm font-medium transition-colors ${
+                  isActive ? "bg-black text-white" : "text-[#525252] hover:bg-white hover:text-black"
                 }`}
               >
                 {category}
               </button>
             );
           })}
-        </AnimateOnScroll>
+        </div>
 
-        {/* ─── Compact User-Friendly Grid Layout (3 Columns) ─── */}
-        <AnimateOnScroll animation="fade-up" delay={200} duration={700}>
-          <div className="-mx-4 px-4 scroll-px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 sm:overflow-visible">
-            {filteredProgrammes.slice(0, 6).map((prog) => (
-              <div
+        <ul key={activeCategory} className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredProgrammes.slice(0, 6).map((prog, i) => {
+            const href = programmeHref(prog);
+            return (
+              <AnimateOnScroll
+                as="li"
                 key={prog.id}
-                className="w-[82%] shrink-0 snap-start sm:w-auto bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5 flex flex-col justify-between hover:shadow-md hover:border-[#D1D5DB] transition-all duration-300 group space-y-4"
+                animation="fade-up"
+                delay={(i % 3) * 100}
+                className="group relative flex flex-col rounded-[1.75rem] border border-[#ECECEC] bg-white p-2.5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_28px_48px_-28px_rgba(0,0,0,0.3)]"
               >
-                <div className="space-y-3.5">
-                  {/* Image Frame */}
-                  <div className="relative w-full h-40 sm:h-44 rounded-xl overflow-hidden bg-[#F3F4F6]">
-                    <Image
-                      src={prog.heroImage}
-                      alt={prog.title}
-                      fill
-                      sizes="(max-width: 640px) 82vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute top-3 left-3 flex items-center gap-2">
-                      <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-md bg-white/95 text-[#C20F42] shadow-sm">
-                        {prog.category}
+                <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[1.25rem] bg-[#F5F5F3]">
+                  <Image
+                    src={prog.heroImage}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
+                  <span className="d-glass absolute left-3 top-3 rounded-full px-3 py-1.5 text-xs font-semibold text-black">
+                    {prog.category}
+                  </span>
+                  {prog.comingSoon && (
+                    <span className="absolute right-3 top-3 rounded-full bg-black px-3 py-1.5 text-xs font-semibold text-white">
+                      Coming soon
+                    </span>
+                  )}
+                  <span className="d-glass absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-black">
+                    <Users aria-hidden="true" className="h-3.5 w-3.5" />
+                    {prog.targetAge}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+                  <h3 className="type-heading text-xl leading-snug">
+                    {prog.comingSoon ? (
+                      prog.title
+                    ) : (
+                      <Link href={href} {...newTabProps(href)} className="after:absolute after:inset-0 after:rounded-[1.75rem]">
+                        {prog.title}
+                      </Link>
+                    )}
+                  </h3>
+                  <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-[#737373]">{prog.description}</p>
+                  <div className="mt-auto flex items-center justify-between gap-4 pt-6">
+                    <span className="inline-flex items-center gap-1.5 text-sm text-[#525252]">
+                      <Clock aria-hidden="true" className="h-4 w-4 shrink-0" />
+                      <span className="line-clamp-1">{prog.duration}</span>
+                    </span>
+                    {!prog.comingSoon && (
+                      <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F5F5F3] transition-colors group-hover:bg-[#ED1654] group-hover:text-white">
+                        <ArrowUpRight className="h-4 w-4" />
                       </span>
-                      {prog.comingSoon && (
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-md bg-[#111111] text-white shadow-sm">
-                          Coming Soon
-                        </span>
-                      )}
-                    </div>
-                    <div className="absolute bottom-3 right-3">
-                      <span className="text-[10px] font-semibold text-white bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-md">
-                        {prog.targetAge}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-xs text-[#6B7280]">
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-[#C20F42]" />
-                        {prog.duration}
-                      </span>
-                    </div>
-
-                    <h3 className="text-base sm:text-lg font-bold text-[#111111] leading-snug line-clamp-2">
-                      {prog.comingSoon ? (
-                        prog.title
-                      ) : (
-                        <Link href={programmeHref(prog)} {...newTabProps(programmeHref(prog))} className="hover:text-[#C20F42] transition-colors">
-                          {prog.title}
-                        </Link>
-                      )}
-                    </h3>
-
-                    <p className="text-xs text-[#6B7280] leading-relaxed line-clamp-2">
-                      {prog.description}
-                    </p>
+                    )}
                   </div>
                 </div>
+              </AnimateOnScroll>
+            );
+          })}
+        </ul>
 
-                {/* Action Button (coming-soon programmes have no page yet) */}
-                {!prog.comingSoon && (
-                  <div className="pt-2">
-                    <Link
-                      href={programmeHref(prog)}
-                      {...newTabProps(programmeHref(prog))}
-                      className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#F3F4F6] hover:bg-[#D6124B] text-[#111111] hover:text-white text-xs font-semibold transition-all duration-200"
-                    >
-                      <span>Explore Programme</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </AnimateOnScroll>
-
-        {/* View All Bottom Banner */}
-        <AnimateOnScroll animation="fade-up" delay={250} duration={600} className="text-center pt-4">
-          <Link
-            href="/programs"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#111111] hover:bg-[#111111] text-[#111111] hover:text-white text-xs font-bold uppercase tracking-wider transition-all"
-          >
-            <span>Explore All {PROGRAMMES.length} Programmes, ISFT Awards, Series &amp; Excellence</span>
-            <ArrowRight className="w-4 h-4" />
+        <div className="mt-8 flex justify-center">
+          <Link href="/programs" className="d-btn d-btn-outline !whitespace-normal py-3 text-center">
+            Explore all {PROGRAMMES.length} programmes, ISFT Awards, Series &amp; Excellence
           </Link>
-        </AnimateOnScroll>
-
-      </div>
+        </div>
+      </div></div>
     </section>
   );
 }

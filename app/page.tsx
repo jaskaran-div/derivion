@@ -7,6 +7,7 @@ import OurProgrammes from "./Pages/Home/OurProgrammes";
 import OurAlumni from "./Pages/Home/OurAlumni";
 import Masters from "./Pages/Home/Masters";
 import WhyUs from "./Pages/Home/WhyUs";
+import WhoWeAre from "./Pages/Home/WhoWeAre";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_SOCIAL_IMAGE,
@@ -39,20 +40,21 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return(
-    <>
+    <div className="bg-[#F1F1EF]">
        <Navbar />
        <main id="main-content">
          <Hero />
          {/* StudentSuccess ("Where Our Graduates Work" employer logos) is hidden
              until each employer is backed by a named, consenting alumnus.
              See docs/seo/trust-audit.md. */}
-         <Placement />
-         <OurAlumni />
+         <WhoWeAre />
          <OurProgrammes />
+         <OurAlumni />
+         <Placement />
          <Masters />
          <WhyUs />
        </main>
        <Footer />
-    </>
+    </div>
   )
 }

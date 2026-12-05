@@ -1,7 +1,6 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { PROGRAMMES } from "@/app/data/programmes";
 
 // Clean inline SVGs for Social Logos
@@ -53,72 +52,56 @@ export default function Footer() {
     { name: "YouTube", icon: YoutubeIcon, href: "https://www.youtube.com/@DerivionInternational" },
   ];
 
+  const offices = [
+    {
+      city: "Gurugram, India",
+      address: "Plot No 42, Phase IV, Sector 18, Gurugram, Sarhol, Haryana 122015",
+      phone: { label: "+91 70560 57913", href: "tel:+917056057913" },
+    },
+    {
+      city: "Croydon, United Kingdom",
+      address: "Office 3A:1, Rathbone House, Dexter House, Croydon CR0 1BT, United Kingdom",
+      phone: { label: "+44 7990 064079", href: "tel:+447990064079" },
+    },
+  ];
+
   return (
-    <footer className="w-full bg-[#F8F9FA] text-[#111111] pt-10 sm:pt-16 pb-24 sm:pb-8 px-4 sm:px-8 border-t border-[#E5E7EB]">
-      <div className="max-w-7xl mx-auto space-y-8 sm:space-y-12">
-
-        {/* ─── Main Footer Content Grid ─── */}
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-8 sm:gap-8 pt-4">
-
-          {/* Brand Info (Col 1) */}
-          <div className="col-span-2 md:col-span-4 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-3 w-fit">
+    <footer className="w-full border-t border-[#D9D9D9] bg-[#F4F4F4] pb-28 pt-16 text-black sm:pb-10 sm:pt-20">
+      <div className="d-container">
+        {/* Closing statement + primary contact */}
+        <div className="grid gap-10 border-b border-[#D9D9D9] pb-14 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Link href="/" aria-label="Derivion home" className="inline-block">
               <Image
                 src="/Home/derivion-logo.png"
-                alt="Derivion Logo"
+                alt="Derivion"
                 width={160}
-                height={60}
-                className="h-10 sm:h-12 w-auto object-contain"
+                height={39}
+                className="h-9 w-auto sm:h-10"
               />
             </Link>
-
-            <p className="text-[#4B5563] text-xs sm:text-sm leading-relaxed max-w-sm">
+            <p className="mt-6 max-w-md text-[0.9375rem] leading-relaxed text-[#525252]">
               Derivion is a forward-looking educational institute empowering learners across financial literacy, digital systems, AI awareness, and risk intelligence.
             </p>
-
-            {/* Quick Stats Pill */}
-            <div className="flex items-center gap-4 py-2 text-xs font-semibold text-[#374151]">
-              <div>
-                <span className="text-[#C20F42] font-bold">{PROGRAMMES.length}</span> Programmes
-              </div>
-              <div className="w-1.5 h-1.5 rounded-full bg-[#D6124B]" />
-              <div>
-                <span className="text-[#C20F42] font-bold">8</span> Core Literacies
-              </div>
-            </div>
-
-            {/* Social Icons */}
-            <div className="flex items-center gap-3 pt-1">
-              {socialLinks.map((item, idx) => {
-                const IconComponent = item.icon;
-                return (
-                  <a
-                    key={idx}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={item.name}
-                    className="w-9 h-9 rounded-full bg-white border border-[#E5E7EB] hover:border-[#ED1654] hover:bg-[#D6124B] text-[#374151] hover:text-white flex items-center justify-center transition-colors shadow-sm"
-                  >
-                    <IconComponent className="w-4 h-4" />
-                  </a>
-                );
-              })}
+          </div>
+          <div className="flex flex-col justify-end gap-6 lg:col-span-5 lg:items-end">
+            <a href="mailto:info@derivion.in" className="type-heading text-2xl text-black transition-colors hover:text-[#C20F42] sm:text-3xl">
+              info@derivion.in
+            </a>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/contact" className="d-btn d-btn-primary">Contact & Admissions</Link>
+              <Link href="/programs" className="d-btn d-btn-outline">All Programmes</Link>
             </div>
           </div>
+        </div>
 
-          {/* Quick Links (Col 2) */}
-          <div className="space-y-4 md:col-span-2">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#111111]">
-              Navigation
-            </h2>
-            <ul className="space-y-1.5 sm:space-y-2.5">
-              {quickLinks.map((link, idx) => (
-                <li key={idx}>
-                  <Link
-                    href={link.href}
-                    className="inline-block py-1 sm:py-0 text-sm text-[#4B5563] hover:text-[#C20F42] transition-colors"
-                  >
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 md:grid-cols-12">
+          <div className="md:col-span-3">
+            <h2 className="text-sm font-semibold text-black">Navigation</h2>
+            <ul className="mt-5 space-y-3">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm text-[#525252] transition-colors hover:text-black">
                     {link.name}
                   </Link>
                 </li>
@@ -126,80 +109,60 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Programmes (Col 3) */}
-          <div className="space-y-4 md:col-span-3">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#111111]">
-              Programmes
-            </h2>
-            <ul className="space-y-1.5 sm:space-y-2.5">
-              {programmeLinks.map((prog, idx) => (
-                <li key={idx}>
-                  <Link
-                    href={prog.href}
-                    className="block py-1 sm:py-0 text-sm text-[#4B5563] hover:text-[#C20F42] transition-colors sm:line-clamp-1"
-                  >
+          <div className="md:col-span-3">
+            <h2 className="text-sm font-semibold text-black">Programmes</h2>
+            <ul className="mt-5 space-y-3">
+              {programmeLinks.map((prog) => (
+                <li key={prog.href}>
+                  <Link href={prog.href} className="text-sm text-[#525252] transition-colors hover:text-black">
                     {prog.name}
                   </Link>
                 </li>
               ))}
             </ul>
+            <p className="tabular mt-6 text-sm text-[#737373]">
+              {PROGRAMMES.length} programmes, 8 core literacies
+            </p>
           </div>
 
-          {/* Contact Details (Col 4) */}
-          <div className="col-span-2 md:col-span-3 space-y-4">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#111111]">
-              Get in Touch
-            </h2>
-            <ul className="space-y-3 text-xs sm:text-sm text-[#4B5563]">
-              <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#C20F42] shrink-0 mt-0.5" />
-                <span>Plot No 42, Phase IV, Sector 18, Gurugram, Sarhol, Haryana 122015</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#C20F42] shrink-0" />
-                <a href="mailto:info@derivion.in" className="py-1 sm:py-0 hover:text-[#C20F42] transition-colors">
-                  info@derivion.in
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#C20F42] shrink-0" />
-                <a href="tel:+917056057913" className="py-1 sm:py-0 hover:text-[#C20F42] transition-colors">
-                  +91 70560 57913
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#C20F42] shrink-0 mt-0.5" />
-                <span>Office 3A:1, Rathbone House, Dexter House, Croydon CR0 1BT, United Kingdom</span>
-              </li>
-               <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#C20F42] shrink-0" />
-                <a href="tel:+447990064079" className="py-1 sm:py-0 hover:text-[#C20F42] transition-colors">
-                  +44 7990 064079
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Clock className="w-4 h-4 text-[#C20F42] shrink-0" />
-                <span>Mon-Fri: 10:30am-6:30pm</span>
-              </li>
-            </ul>
-          </div>
-
+          {offices.map((office) => (
+            <div key={office.city} className="col-span-2 sm:col-span-1 md:col-span-3">
+              <h2 className="text-sm font-semibold text-black">{office.city}</h2>
+              <address className="mt-5 text-sm not-italic leading-relaxed text-[#525252]">
+                {office.address}
+              </address>
+              <a href={office.phone.href} className="tabular mt-3 inline-block text-sm text-black transition-colors hover:text-[#C20F42]">
+                {office.phone.label}
+              </a>
+            </div>
+          ))}
         </div>
 
-        {/* ─── Bottom Sub-Footer ─── */}
-        <div className="pt-8 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6B7280]">
-          <p>&copy; {new Date().getFullYear()} Derivion. All rights reserved.</p>
-
-          <div className="flex items-center gap-6">
-            <Link href="/privacy-policy" className="py-2 sm:py-0 hover:text-[#111111] transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms-of-service" className="py-2 sm:py-0 hover:text-[#111111] transition-colors">
-              Terms of Service
-            </Link>
+        <div className="flex flex-col gap-6 border-t border-[#D9D9D9] pt-8 text-sm text-[#737373] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <p>&copy; {new Date().getFullYear()} Derivion. All rights reserved.</p>
+            <p>Mon–Fri: 10:30am–6:30pm</p>
+            <Link href="/privacy-policy" className="transition-colors hover:text-black">Privacy Policy</Link>
+            <Link href="/terms-of-service" className="transition-colors hover:text-black">Terms of Service</Link>
+          </div>
+          <div className="flex items-center gap-2">
+            {socialLinks.map((item) => {
+              const IconComponent = item.icon;
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${item.name} (opens in a new tab)`}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D9D9D9] bg-white text-black transition-colors hover:border-[#ED1654] hover:bg-[#ED1654] hover:text-white"
+                >
+                  <IconComponent className="h-4 w-4" aria-hidden="true" />
+                </a>
+              );
+            })}
           </div>
         </div>
-
       </div>
 
       <a
@@ -208,14 +171,14 @@ export default function Footer() {
         rel="noopener noreferrer"
         aria-label="Visit the Derivion Academy blog"
         title="Visit the Derivion Academy blog"
-        className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-[#E5E7EB] bg-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ED1654] focus-visible:ring-offset-2 sm:bottom-6 sm:right-6 sm:h-24 sm:w-24"
+        className="fixed bottom-4 right-4 z-40 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-[#D9D9D9] bg-white shadow-lg transition-transform hover:scale-105 sm:bottom-6 sm:right-6 sm:h-20 sm:w-20"
       >
         <Image
           src="/Home/blog-button.png"
           alt="Derivion Academy blog"
           width={256}
           height={256}
-          sizes="96px"
+          sizes="80px"
           className="h-[76%] w-[76%] object-contain"
         />
       </a>

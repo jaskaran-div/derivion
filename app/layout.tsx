@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Script from "next/script";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { preconnect } from "react-dom";
 import { OrganizationJsonLd } from "@/app/components/JsonLd";
 import ContactClickTracking from "@/app/components/ContactClickTracking";
@@ -11,6 +12,13 @@ import {
   HOME_TITLE,
   SITE_URL,
 } from "@/app/lib/seo";
+
+// Geometric sans that matches the wordmark; tight tracking for headlines.
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -68,10 +76,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="h-full antialiased scroll-smooth"
+      className={`${jakarta.variable} h-full antialiased scroll-smooth`}
       data-scroll-behavior="smooth"
     >
-      <body className="min-h-full flex flex-col overflow-x-hidden bg-white text-[#000000]">
+      <body className="min-h-full flex flex-col overflow-x-hidden text-black">
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>

@@ -5,29 +5,42 @@
   /* Primary Palette */
   --d-black:        #000000;   /* Derivion Black */
   --d-market-pink:  #ED1654;   /* Market Pink */
-  --d-trading-lime: #A8FF24;   /* Trading Lime */
+  --d-trading-lime: #A8FF24;   /* Trading Lime: only on black surfaces */
   --d-pure-white:   #FFFFFF;   /* Pure White */
-  --d-white:        #FFFFFF;   /* Pure White */
-  --d-accent:       #ED1654;   /* Primary Brand Accent */
+  --d-white:        #FFFFFF;
+  --d-accent:       #ED1654;
+  --d-pink-ink:     #C20F42;   /* Pink for text on white (AA contrast) */
+  --d-pink-press:   #B50F40;   /* Pink hover / pressed */
 
   /* Secondary Palette */
-  --d-charcoal:     #0A0A0A;   /* Charcoal */
-  --d-dark-grey:    #141414;   /* Dark Grey */
-  --d-grey:         #737373;   /* Grey */
-  --d-light-grey:   #D9D9D9;   /* Light Grey */
+  --d-charcoal:     #0A0A0A;
+  --d-dark-grey:    #141414;
+  --d-grey:         #737373;
+  --d-light-grey:   #D9D9D9;
+  --d-mist:         #F4F4F4;   /* Quiet surface, a step off white */
 
   /* Semantic tokens */
   --background:    var(--d-white);
   --foreground:    var(--d-black);
 
-  /* Typography */
-  --font-sans:     Arial, "Helvetica Neue", Helvetica, sans-serif;
-  --font-serif:    Arial, "Helvetica Neue", Helvetica, sans-serif;
+  /* Typography: Archivo, used across its width axis */
+  --font-sans:     var(--font-jakarta), Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-serif:    var(--font-sans);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: #000000;
+  --color-pink: #ED1654;
+  --color-pink-ink: #C20F42;
+  --color-pink-press: #B50F40;
+  --color-lime: #A8FF24;
+  --color-graphite: #141414;
+  --color-grey: #737373;
+  --color-rule: #D9D9D9;
+  --color-mist: #F4F4F4;
+  --font-sans: var(--font-jakarta), Arial, sans-serif;
 }
 
 /* ─── Base Styles ─── */
@@ -36,7 +49,7 @@
 }
 
 html, body {
-  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-family: var(--font-sans);
   /* Slide-in animations start offset sideways; clip (unlike hidden) keeps the
      sticky header working while preventing horizontal page scroll on phones. */
   overflow-x: clip;
@@ -48,10 +61,132 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01" on;
+}
+
+/* ─── Display type ─── */
+.type-display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+.type-heading {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+.tabular { font-variant-numeric: tabular-nums lining-nums; }
+
+/* Small square-bullet section label */
+.d-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #000;
+}
+.d-label::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--d-market-pink);
+}
+
+/* Frosted white chip that floats over imagery */
+.d-glass {
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.28);
+}
+
+/* Large rounded surface that holds a section */
+.d-panel {
+  border-radius: 2rem;
+  background: #fff;
+}
+@media (min-width: 640px) { .d-panel { border-radius: 2.5rem; } }
+
+/* Hero entrance */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+.rise-in { animation: rise-in 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Shared section rhythm */
+.d-container {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 0.75rem;
+}
+@media (min-width: 640px)  { .d-container { padding-inline: 1rem; } }
+@media (min-width: 1024px) { .d-container { padding-inline: 1.5rem; } }
+
+/* Buttons: one shape, two weights */
+.d-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  white-space: nowrap;
+}
+.d-btn-primary { background: var(--d-market-pink); color: #fff; box-shadow: 0 10px 24px -10px rgba(237, 22, 84, 0.6); }
+.d-btn-primary:hover { background: var(--d-pink-press); }
+.d-btn-outline { border: 1px solid #D9D9D9; background: #fff; color: #000; }
+.d-btn-outline:hover { border-color: #000; }
+.d-btn-dark { background: #000; color: #fff; }
+.d-btn-dark:hover { background: #262626; }
+.d-btn-outline-light { border: 1px solid rgba(255,255,255,0.35); color: #fff; }
+.d-btn-outline-light:hover { background: #fff; color: #000; border-color: #fff; }
+
+/* Text link with a drawn underline */
+.d-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 160ms ease, color 160ms ease;
+}
+.d-link:hover { text-decoration-color: currentColor; }
+
+/* "Why choose Derivion" auto-advance progress */
+@keyframes why-progress {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+.why-progress {
+  transform-origin: top;
+  animation-name: why-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+/* ─── Hero candlestick sequence: the one orchestrated motion ─── */
+@keyframes candle-rise {
+  from { transform: scaleY(0); opacity: 0; }
+  to   { transform: scaleY(1); opacity: 1; }
+}
+.candle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: candle-rise 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 /* ─── Typography Utility Classes ─── */
-.font-sans  { font-family: var(--font-sans); }
 .font-serif { font-family: var(--font-serif); }
 
 /* ─── Marquee Animation ─── */
@@ -60,11 +195,11 @@ body {
   to   { transform: translateX(-50%); }
 }
 .animate-marquee {
-  animation: marquee 25s linear infinite;
+  animation: marquee 32s linear infinite;
 }
 
 /* Keep anchored section headings clear of the sticky header and sub-nav. */
-main section[id] { scroll-margin-top: 8rem; }
+main section[id] { scroll-margin-top: 6rem; }
 
 /* ─── Scrollbar Hide Utility ─── */
 .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -119,7 +254,7 @@ main section[id] { scroll-margin-top: 8rem; }
 .anim-duration-800 { transition-duration: 800ms; }
 
 :focus-visible {
-  outline: 2px solid #111111;
+  outline: 2px solid var(--d-market-pink);
   outline-offset: 3px;
 }
 
