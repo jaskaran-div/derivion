@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { Check, ShieldAlert, Hand, SearchCheck, Scale } from "lucide-react";
+import { Check, ShieldAlert, Hand, SearchCheck, Scale, ChevronLeft, ChevronRight } from "lucide-react";
 import AnimateOnScroll from "@/app/components/AnimateOnScroll";
 
 /* ─── Visuals: drawn in code so they stay on-brand and sharp ─── */
@@ -15,13 +15,13 @@ function CurriculaVisual() {
   const step = w / PATH.length;
   const y = (v: number) => h - ((v - 30) / 60) * h;
   return (
-    <div className="flex h-full flex-col justify-between gap-6">
-      <div className="rounded-[1.5rem] bg-white p-5 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.35)]">
+    <div className="flex h-full flex-col justify-between gap-4 lg:gap-6">
+      <div className="rounded-[1.5rem] bg-white p-4 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.35)] lg:p-5">
         <div className="flex items-center justify-between text-xs font-medium text-[#737373]">
           <span>Market mechanics</span>
           <span className="rounded-full bg-[#A8FF24] px-2.5 py-1 font-semibold text-black">Live case</span>
         </div>
-        <svg viewBox={`0 0 ${w} ${h}`} className="mt-4 h-44 w-full" aria-hidden="true">
+        <svg viewBox={`0 0 ${w} ${h}`} className="mt-4 h-32 w-full lg:h-44" aria-hidden="true">
           {[0.25, 0.5, 0.75].map((f) => (
             <line key={f} x1="0" x2={w} y1={h * f} y2={h * f} stroke="#EFEFEF" />
           ))}
@@ -43,7 +43,7 @@ function CurriculaVisual() {
       </div>
       <div className="flex flex-wrap gap-2">
         {["Economic shifts", "Digital payment realities", "Modern cyber risk"].map((t) => (
-          <span key={t} className="rounded-full bg-white px-4 py-2 text-sm font-medium shadow-[0_8px_20px_-12px_rgba(0,0,0,0.25)]">
+          <span key={t} className="rounded-full bg-white px-3 py-1.5 text-xs font-medium shadow-[0_8px_20px_-12px_rgba(0,0,0,0.25)] lg:px-4 lg:py-2 lg:text-sm">
             {t}
           </span>
         ))}
@@ -62,14 +62,14 @@ function PillarsVisual() {
   ];
   return (
     <div className="flex h-full flex-col">
-      <div className="flex flex-1 items-end gap-2 sm:gap-3">
+      <div className="flex flex-1 items-end gap-1.5 sm:gap-3">
         {pillars.map((p, i) => (
           <div
             key={p.name}
-            className={`candle flex flex-1 flex-col justify-end rounded-[1.25rem] p-3 shadow-[0_20px_40px_-24px_rgba(0,0,0,0.35)] ${p.tone}`}
+            className={`candle flex min-w-0 flex-1 flex-col items-center justify-end rounded-[1.25rem] p-2 shadow-[0_20px_40px_-24px_rgba(0,0,0,0.35)] ${p.tone}`}
             style={{ height: p.h, transformOrigin: "bottom", animationDelay: `${i * 70}ms` }}
           >
-            <span className="text-xs font-semibold sm:text-sm">{p.name}</span>
+            <span className="text-xs font-semibold max-sm:rotate-180 max-sm:[writing-mode:vertical-rl] sm:self-start sm:text-sm sm:p-1">{p.name}</span>
           </div>
         ))}
       </div>
@@ -97,14 +97,14 @@ function ReflexVisual() {
         {steps.map(({ icon: Icon, label }, i) => (
           <li
             key={label}
-            className="rise-in relative flex items-center gap-4 rounded-[1.25rem] bg-white p-3 pr-5 shadow-[0_16px_32px_-22px_rgba(0,0,0,0.35)]"
+            className="rise-in relative flex items-center gap-3 rounded-[1.25rem] bg-white p-3 pr-4 lg:gap-4 lg:pr-5 shadow-[0_16px_32px_-22px_rgba(0,0,0,0.35)]"
             style={{ animationDelay: `${i * 120}ms` }}
           >
             <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${i === 2 ? "bg-[#A8FF24]" : "bg-black text-white"}`}>
               <Icon aria-hidden="true" className="h-5 w-5" />
             </span>
             <span className="font-semibold">{label}</span>
-            <span className="tabular ml-auto text-xs text-[#A3A3A3]">Reflex {i + 1}</span>
+            <span className="tabular ml-auto hidden shrink-0 text-xs text-[#A3A3A3] lg:inline">Reflex {i + 1}</span>
           </li>
         ))}
       </ol>
@@ -231,7 +231,7 @@ export default function WhyUs() {
           </div>
 
           <div
-            className="mt-10 grid gap-6 lg:grid-cols-12 lg:gap-8"
+            className="mt-10 hidden gap-8 lg:grid lg:grid-cols-12"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             onFocus={() => setPaused(true)}
@@ -243,7 +243,6 @@ export default function WhyUs() {
             <ul className="space-y-2 lg:col-span-5">
               {ITEMS.map((item, i) => {
                 const isActive = active === i;
-                const ItemVisual = item.visual;
                 return (
                   <AnimateOnScroll as="li" key={item.title} animation="fade-up" delay={i * 100}>
                     <div className={`rounded-[1.5rem] transition-colors duration-300 ${isActive ? "bg-[#F5F5F3]" : "hover:bg-[#FAFAF9]"}`}>
@@ -272,10 +271,6 @@ export default function WhyUs() {
                       </button>
                       <div id={`why-panel-${i}`} hidden={!isActive} className="px-5 pb-5 pl-[2.75rem]">
                         <p className="text-[0.9375rem] leading-relaxed text-[#525252]">{item.text}</p>
-                        {/* Inline visual on small screens */}
-                        <div className={`mt-5 h-[22rem] rounded-[1.25rem] p-5 lg:hidden ${item.bg}`}>
-                          <ItemVisual />
-                        </div>
                       </div>
                     </div>
                   </AnimateOnScroll>
@@ -283,15 +278,110 @@ export default function WhyUs() {
               })}
             </ul>
 
-            {/* Stage (large screens) */}
-            <AnimateOnScroll animation="fade-up" delay={150} className="hidden lg:col-span-7 lg:block">
+            {/* Stage */}
+            <AnimateOnScroll animation="fade-up" delay={150} className="lg:col-span-7">
               <div key={active} className={`h-full min-h-[30rem] rounded-[2rem] p-10 transition-colors duration-500 ${ITEMS[active].bg}`}>
                 <Visual />
               </div>
             </AnimateOnScroll>
           </div>
+
+          <MobileCarousel />
         </div>
       </div>
     </section>
+  );
+}
+
+/* Phones and tablets: a swipeable row of cards, one reason per card. */
+function MobileCarousel() {
+  const trackRef = useRef<HTMLUListElement>(null);
+  const [current, setCurrent] = useState(0);
+
+  const cardAt = (i: number) => trackRef.current?.children[i] as HTMLElement | undefined;
+
+  const goTo = (i: number) => {
+    const track = trackRef.current;
+    const card = cardAt(i);
+    if (!track || !card) return;
+    track.scrollTo({ left: card.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: "smooth" });
+  };
+
+  const onScroll = () => {
+    const track = trackRef.current;
+    const first = cardAt(0);
+    const second = cardAt(1);
+    if (!track || !first || !second) return;
+    const step = second.offsetLeft - first.offsetLeft;
+    const i = Math.round(track.scrollLeft / step);
+    setCurrent(Math.max(0, Math.min(ITEMS.length - 1, i)));
+  };
+
+  return (
+    <div className="mt-8 lg:hidden" role="region" aria-roledescription="carousel" aria-label="Why choose Derivion">
+      <ul
+        ref={trackRef}
+        onScroll={onScroll}
+        className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 sm:-mx-8 sm:scroll-px-8 sm:px-8"
+      >
+        {ITEMS.map((item, i) => {
+          const ItemVisual = item.visual;
+          return (
+            <li
+              key={item.title}
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${ITEMS.length}: ${item.title}`}
+              className="flex w-[86%] max-w-[26rem] shrink-0 snap-start flex-col overflow-hidden rounded-[1.75rem] bg-[#F5F5F3]"
+            >
+              <div className={`h-[22rem] overflow-hidden p-5 ${item.bg}`}>
+                <ItemVisual />
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <span className="text-xs font-medium text-[#737373]">
+                  <span className="tabular mr-2 text-[#ED1654]">0{i + 1}</span>
+                  {item.tag}
+                </span>
+                <h3 className="type-heading mt-2 text-xl">{item.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#525252]">{item.text}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="mt-5 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2" aria-hidden="true">
+          {ITEMS.map((item, i) => (
+            <span
+              key={item.title}
+              className={`h-1.5 rounded-full transition-all duration-300 ${current === i ? "w-6 bg-black" : "w-1.5 bg-[#D9D9D9]"}`}
+            />
+          ))}
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => goTo(current - 1)}
+            disabled={current === 0}
+            aria-label="Previous reason"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F5F5F3] text-black transition-colors hover:bg-black hover:text-white disabled:opacity-40 disabled:hover:bg-[#F5F5F3] disabled:hover:text-black"
+          >
+            <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => goTo(current + 1)}
+            disabled={current === ITEMS.length - 1}
+            aria-label="Next reason"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-black text-white transition-colors hover:bg-[#ED1654] disabled:opacity-40 disabled:hover:bg-black"
+          >
+            <ChevronRight aria-hidden="true" className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+      <p className="sr-only" aria-live="polite">
+        Showing {current + 1} of {ITEMS.length}: {ITEMS[current].title}
+      </p>
+    </div>
   );
 }
