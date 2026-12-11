@@ -6,14 +6,13 @@ import Link from "next/link";
 import {
   GraduationCap,
   Clock,
-  Building2,
-  Hourglass,
   ArrowRight,
+  ArrowUpRight,
   Download,
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
-  Sparkles,
   Cpu,
   ShieldCheck,
   ChevronRight,
@@ -23,6 +22,7 @@ import {
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import AnimateOnScroll from "@/app/components/AnimateOnScroll";
+import { Breadcrumbs, BrandGlow, Panel, SectionHeading } from "@/app/components/PageHeader";
 import { Programme } from "@/app/data/programmes";
 import type { ProgrammeAssessment } from "@/app/data/programme-assessment";
 import AgeConsent from "@/app/components/AgeConsent";
@@ -134,318 +134,227 @@ export default function ProgramDetailClient({
   const firstWord = titleWords[0];
   const restWords = titleWords.slice(1).join(" ");
 
+
+  const sectionLinks = [
+    { href: "#overview", label: "Overview", show: true },
+    { href: "#curriculum", label: "Curriculum", show: true },
+    { href: "#assessment", label: "Assessment", show: Boolean(assessment) },
+    { href: "#case-studies", label: "Case Studies", show: Boolean(programme.caseStudies && programme.caseStudies.length > 0) },
+    { href: "#tools", label: "Learning Tools", show: true },
+    { href: "#outcomes", label: "Reflex Outcomes", show: true },
+    { href: "#admissions", label: "Enrollment", show: true },
+    { href: "#faq", label: "FAQ", show: true },
+  ].filter((link) => link.show);
+
+  // Sections sit below the sticky header and this page's own section bar.
+  const anchorOffset = "scroll-mt-36";
+
   return (
-    <div className="min-h-screen bg-white text-[#000000] flex flex-col">
+    <div className="flex min-h-screen flex-col bg-[#F1F1EF] text-black">
       <Navbar />
 
-      {/* ─── Breadcrumbs ─── */}
-      <div className="w-full bg-[#D9D9D9]/20 border-b border-[#D9D9D9]/60 py-3 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-[#595959] overflow-x-auto no-scrollbar">
-          <Link href="/" className="hover:text-[#000000] transition-colors shrink-0">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#737373]/60 shrink-0" />
-          <Link href="/programs" className="hover:text-[#000000] transition-colors shrink-0">
-            Programmes
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#737373]/60 shrink-0" />
-          <span className="text-[#000000] font-medium shrink-0 truncate max-w-[200px] sm:max-w-md">
-            {programme.title}
-          </span>
-        </div>
-      </div>
+      <main id="main-content" className="flex-1 pb-6 sm:pb-8">
+        {/* ─── Hero ─── */}
+        <section className="relative w-full overflow-hidden text-black">
+          <BrandGlow />
+          <div className="d-container relative pb-8 pt-8 sm:pb-12 sm:pt-12">
+            <Breadcrumbs
+              crumbs={[
+                { name: "Home", href: "/" },
+                { name: "Programmes", href: "/programs" },
+                { name: programme.title },
+              ]}
+            />
 
-      <main id="main-content" className="flex-1">
-        {/* ─── Hero Section ─── */}
-        <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-
-            {/* Left Content Column */}
-            <AnimateOnScroll animation="fade-right" duration={700} className="lg:col-span-7 space-y-5">
-              {/* Category & Reflex Pill */}
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#D6124B]/10 text-[#C20F42] border border-[#ED1654]/20">
-                  {programme.category}
-                </span>
-                {programme.comingSoon && (
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#111111] text-white">
-                    Coming Soon
+            <div className="mt-8 grid gap-8 sm:mt-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+              <div className="lg:col-span-7">
+                {/* Category & age chips */}
+                <div className="rise-in flex flex-wrap items-center gap-2 [animation-delay:60ms]">
+                  <span className="d-label mr-2">{programme.category}</span>
+                  {programme.comingSoon && (
+                    <span className="rounded-full bg-black px-3 py-1 text-xs font-semibold text-white">
+                      Coming soon
+                    </span>
+                  )}
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-medium text-black">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#ED1654]" />
+                    Target: {programme.targetAge}
                   </span>
-                )}
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#F5F5F5] text-[#111111] border border-[#D9D9D9]">
-                  <span className="w-2 h-2 rounded-full bg-[#D6124B] animate-pulse" />
-                  Target: {programme.targetAge}
-                </span>
-                {/* <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#D9D9D9]/30 text-[#000000] border border-[#D9D9D9]">
-                  Reflex: {programme.coreReflex}
-                </span> */}
-              </div>
-
-              {/* Main Heading */}
-              <h1
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-semibold tracking-tight leading-[1.15] text-[#000000]"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                {firstWord}{" "}
-                <span className="italic font-normal text-[#C20F42]">
-                  {restWords}
-                </span>
-              </h1>
-
-              {/* Tagline & Description */}
-              <p className="text-sm sm:text-base md:text-lg text-[#111111] font-normal leading-relaxed">
-                {programme.description}
-              </p>
-
-              {/* Quick Specs Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 py-4 border-y border-[#D9D9D9]">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs text-[#737373]">
-                    <Clock className="w-3.5 h-3.5 text-[#C20F42]" />
-                    <span>Duration</span>
-                  </div>
-                  <p className="text-xs sm:text-sm font-bold text-[#000000]">
-                    {programme.duration}
-                  </p>
                 </div>
 
-                {/* <div className="space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs text-[#737373]">
-                    <Building2 className="w-3.5 h-3.5 text-[#C20F42]" />
-                    <span>Format</span>
-                  </div>
-                  <p className="text-xs sm:text-sm font-bold text-[#000000]">
-                    {programme.format}
-                  </p>
-                </div> */}
+                <h1 className="type-display rise-in mt-5 text-[2.5rem] [animation-delay:100ms] sm:text-6xl lg:text-[4.25rem]">
+                  {firstWord}{" "}
+                  <span className="text-[#A3A3A3]">{restWords}</span>
+                </h1>
 
-                <div className="space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs text-[#737373]">
-                    <GraduationCap className="w-3.5 h-3.5 text-[#C20F42]" />
-                    <span>Eligibility</span>
+                <p className="rise-in mt-6 max-w-2xl text-base leading-relaxed text-[#525252] [animation-delay:160ms] sm:text-lg">
+                  {programme.description}
+                </p>
+
+                {/* Quick specs */}
+                <dl className="rise-in mt-8 grid gap-3 [animation-delay:200ms] sm:grid-cols-2">
+                  <div className="rounded-[1.25rem] bg-white p-4">
+                    <dt className="flex items-center gap-1.5 text-xs font-medium text-[#737373]">
+                      <Clock aria-hidden="true" className="h-3.5 w-3.5" />
+                      Duration
+                    </dt>
+                    <dd className="mt-1.5 text-sm font-semibold">{programme.duration}</dd>
                   </div>
-                  <p className="text-xs sm:text-sm font-bold text-[#000000] break-words">
-                    {programme.eligibility}
-                  </p>
+                  <div className="rounded-[1.25rem] bg-white p-4">
+                    <dt className="flex items-center gap-1.5 text-xs font-medium text-[#737373]">
+                      <GraduationCap aria-hidden="true" className="h-3.5 w-3.5" />
+                      Eligibility
+                    </dt>
+                    <dd className="mt-1.5 break-words text-sm font-semibold">{programme.eligibility}</dd>
+                  </div>
+                </dl>
+
+                {/* Actions */}
+                <div className="rise-in mt-8 flex flex-col gap-3 [animation-delay:240ms] sm:flex-row">
+                  {renderEnrollLink("Enroll For Cohort", "d-btn d-btn-primary")}
+
+                  {programme.brochure && (
+                    // A real link to the PDF so it works without JavaScript and is
+                    // crawlable; with JavaScript the lead form opens first.
+                    <a
+                      href={`/course-pdf/${encodeURIComponent(programme.brochure)}`}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        setBrochureLeadError(null);
+                        setIsBrochureFormOpen(true);
+                      }}
+                      className="d-btn d-btn-outline"
+                    >
+                      <Download className="h-4 w-4" />
+                      <span>Download Brochure</span>
+                    </a>
+                  )}
                 </div>
 
-                {/* <div className="space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs text-[#737373]">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#A8FF24] fill-[#A8FF24]" />
-                    <span>Core Reflex</span>
-                  </div>
-                  <p className="text-xs sm:text-sm font-bold text-[#C20F42] truncate">
-                    {programme.coreReflex}
+                {programme.scholarshipAvailable && (
+                  <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-[#525252]">
+                    <span className="h-2 w-2 rounded-full bg-[#A8FF24] ring-2 ring-black/80" />
+                    {programme.scholarshipText}
                   </p>
-                </div> */}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                {renderEnrollLink(
-                  "Enroll For Cohort",
-                  "inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#D6124B] hover:bg-[#B50F40] text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-md hover:shadow-lg active:scale-95"
-                )}
-
-                {programme.brochure && (
-                  // A real link to the PDF so it works without JavaScript and is
-                  // crawlable; with JavaScript the lead form opens first.
-                  <a
-                    href={`/course-pdf/${encodeURIComponent(programme.brochure)}`}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      setBrochureLeadError(null);
-                      setIsBrochureFormOpen(true);
-                    }}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-[#ED1654] hover:bg-[#D6124B] hover:text-white text-[#C20F42] text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95"
-                  >
-                    <Download className="w-4 h-4" />
-                    <span>Download Brochure</span>
-                  </a>
                 )}
               </div>
 
-              {programme.scholarshipAvailable && (
-                <div className="flex items-center gap-2 text-xs text-[#737373] pt-1">
-                  <Sparkles className="w-3.5 h-3.5 text-[#A8FF24] fill-[#A8FF24]" />
-                  <span>{programme.scholarshipText}</span>
-                </div>
-              )}
-            </AnimateOnScroll>
-
-            {/* Right Media Card Column */}
-            <AnimateOnScroll animation="fade-left" delay={150} duration={700} className="lg:col-span-5">
-              <div className="relative rounded-3xl overflow-hidden border border-[#D9D9D9] shadow-2xl bg-[#F3F3F3] group">
-                <div className="relative w-full h-[320px] sm:h-[400px]">
+              {/* Media card */}
+              <div className="rise-in [animation-delay:320ms] lg:col-span-5">
+                <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] bg-[#E8E8E6] sm:aspect-[16/11] sm:rounded-[2.5rem] lg:aspect-[4/5]">
                   <Image
                     src={programme.heroImage}
                     alt={programme.title}
                     fill
+                    preload
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-
-                  {/* Bottom Float Card info */}
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-black/70 backdrop-blur-md border border-white/10 text-white space-y-1">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#A8FF24] font-bold uppercase tracking-wider">
-                        Derivion Curriculum
+                  <div className="d-glass absolute inset-x-4 bottom-4 rounded-[1.5rem] p-4 sm:inset-x-6 sm:bottom-6 sm:p-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="rounded-full bg-[#A8FF24] px-2.5 py-1 text-[11px] font-semibold text-black">
+                        Derivion curriculum
                       </span>
-                      <span className="text-[#D9D9D9]">{programme.format}</span>
+                      <span className="text-xs font-medium text-[#525252]">{programme.format}</span>
                     </div>
-                    <p className="text-xs text-[#D9D9D9] font-light">
-                      Programme snapshot: <span className="text-white font-semibold">{programme.title}</span>
+                    <p className="mt-3 text-sm text-[#525252]">
+                      Programme snapshot: <span className="font-semibold text-black">{programme.title}</span>
                     </p>
                   </div>
                 </div>
               </div>
-            </AnimateOnScroll>
-
+            </div>
           </div>
         </section>
 
-        {/* ─── Key Stats Bar ─── */}
-        {/* <section className="w-full bg-[#F7F7F5] text-[#111111] py-8 px-4 sm:px-6 lg:px-8 border-y border-[#D9D9D9]">
-          <AnimateOnScroll animation="fade-up" duration={600} className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            {programme.stats.map((item, idx) => (
-              <div key={idx} className="space-y-1 p-3">
-                <div className="text-3xl sm:text-4xl font-black tracking-tight text-[#C20F42]">
-                  {item.value}
-                </div>
-                <div className="text-xs sm:text-sm font-medium text-[#525252]">
-                  {item.label}
-                </div>
-              </div>
-            ))}
-          </AnimateOnScroll>
-        </section> */}
-
-        {/* ─── Section Anchor Nav ─── */}
-        <div className="sticky top-[73px] z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#D9D9D9] py-3 px-4 sm:px-8">
-          <div className="max-w-7xl mx-auto flex items-center gap-3 overflow-x-auto no-scrollbar text-xs sm:text-sm font-medium">
-            <a href="#overview" className="px-4 py-1.5 rounded-full hover:bg-[#D9D9D9]/50 text-[#737373] hover:text-[#000000] shrink-0">
-              Overview
-            </a>
-            <a href="#curriculum" className="px-4 py-1.5 rounded-full hover:bg-[#D9D9D9]/50 text-[#737373] hover:text-[#000000] shrink-0">
-              Curriculum
-            </a>
-            {assessment && (
-              <a href="#assessment" className="px-4 py-1.5 rounded-full hover:bg-[#D9D9D9]/50 text-[#737373] hover:text-[#000000] shrink-0">
-                Assessment
-              </a>
-            )}
-            {programme.caseStudies && programme.caseStudies.length > 0 && (
-              <a href="#case-studies" className="px-4 py-1.5 rounded-full hover:bg-[#D9D9D9]/50 text-[#737373] hover:text-[#000000] shrink-0">
-                Case Studies
-              </a>
-            )}
-            <a href="#tools" className="px-4 py-1.5 rounded-full hover:bg-[#D9D9D9]/50 text-[#737373] hover:text-[#000000] shrink-0">
-              Learning Tools
-            </a>
-            {/* <a href="#faculty" className="px-4 py-1.5 rounded-full hover:bg-[#D9D9D9]/50 text-[#737373] hover:text-[#000000] shrink-0">
-              Curriculum Leads
-            </a> */}
-            <a href="#outcomes" className="px-4 py-1.5 rounded-full hover:bg-[#D9D9D9]/50 text-[#737373] hover:text-[#000000] shrink-0">
-              Reflex Outcomes
-            </a>
-            <a href="#admissions" className="px-4 py-1.5 rounded-full hover:bg-[#D9D9D9]/50 text-[#737373] hover:text-[#000000] shrink-0">
-              Enrollment
-            </a>
-            <a href="#faq" className="px-4 py-1.5 rounded-full hover:bg-[#D9D9D9]/50 text-[#737373] hover:text-[#000000] shrink-0">
-              FAQ
-            </a>
+        {/* ─── Section anchor nav ─── */}
+        <div className="sticky top-[5.25rem] z-40 w-full sm:top-[5.5rem]">
+          <div className="d-container">
+            <nav
+              aria-label="Programme sections"
+              className="no-scrollbar flex items-center gap-1 overflow-x-auto rounded-full border border-white/80 bg-white/85 p-1.5 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.18)] backdrop-blur-xl"
+            >
+              {sectionLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="shrink-0 rounded-full px-4 py-2 text-sm font-medium text-[#525252] transition-colors hover:bg-[#F5F5F3] hover:text-black"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
           </div>
         </div>
 
-        {/* ─── Overview & Highlights Bento Grid ─── */}
-        <section id="overview" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <AnimateOnScroll animation="fade-up" duration={700} className="space-y-8">
-            <div className="max-w-3xl space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                Curriculum Foundation
-              </span>
-              <h2
-                className="text-3xl sm:text-4xl font-medium tracking-tight text-[#000000]"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Why Choose This{" "}
-                <span className="italic font-normal text-[#C20F42]">Programme</span>?
-              </h2>
-            </div>
+        <div className="mt-2 sm:mt-3">
+          {/* ─── Overview ─── */}
+          <Panel id="overview" labelledBy="overview-heading" className={anchorOffset}>
+            <AnimateOnScroll animation="fade-up">
+              <SectionHeading id="overview-heading" label="Curriculum foundation" title="Why choose this" muted="programme?" />
+            </AnimateOnScroll>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* Left narrative */}
-              <div className="lg:col-span-5 space-y-4 text-sm sm:text-base text-[#111111] leading-relaxed">
+            <div className="mt-10 grid items-start gap-6 lg:grid-cols-12">
+              <AnimateOnScroll animation="fade-up" className="space-y-4 text-[0.9375rem] leading-relaxed text-[#404040] sm:text-base lg:col-span-5">
                 {programme.overview.map((para, pIdx) => (
                   <p key={pIdx}>{para}</p>
                 ))}
 
-                <div className="p-5 rounded-2xl bg-[#D9D9D9]/20 border border-[#D9D9D9] space-y-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#000000]">
-                    Core Aim &amp; Reflex
-                  </h3>
-                  <div className="text-xl font-bold text-[#C20F42]">
-                    Reflex: {programme.coreReflex}
-                  </div>
-                  <p className="text-xs text-[#111111]">
-                    {programme.tagline}
-                  </p>
+                <div className="relative !mt-8 overflow-hidden rounded-[1.5rem] bg-black p-6 text-white">
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#ED1654]/30 blur-3xl" />
+                  <h3 className="relative text-xs font-semibold text-[#A8FF24]">Core aim &amp; reflex</h3>
+                  <p className="type-heading relative mt-3 text-2xl">Reflex: {programme.coreReflex}</p>
+                  <p className="relative mt-2 text-sm leading-relaxed text-white/75">{programme.tagline}</p>
                 </div>
-              </div>
+              </AnimateOnScroll>
 
-              {/* Right Bento Cards */}
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
                 {programme.keyHighlights.map((highlight, hIdx) => (
-                  <div
+                  <AnimateOnScroll
+                    as="li"
                     key={hIdx}
-                    className="p-5 rounded-2xl border border-[#D9D9D9] bg-white hover:border-[#ED1654] hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                    animation="fade-up"
+                    delay={(hIdx % 2) * 100}
+                    className="group flex flex-col rounded-[1.5rem] border border-[#ECECEC] bg-white p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_40px_-28px_rgba(0,0,0,0.3)]"
                   >
-                    <div className="w-8 h-8 rounded-full bg-[#D6124B]/10 text-[#C20F42] flex items-center justify-center font-bold text-xs mb-3">
+                    <span className="type-display tabular text-3xl text-[#D9D9D9] transition-colors group-hover:text-[#ED1654]">
                       0{hIdx + 1}
-                    </div>
-                    <p className="text-xs sm:text-sm font-semibold text-[#000000] leading-snug">
-                      {highlight}
+                    </span>
+                    <p className="mt-5 text-[0.9375rem] font-semibold leading-snug">{highlight}</p>
+                    <p className="mt-auto flex items-center gap-1.5 pt-5 text-xs font-medium text-[#737373]">
+                      <CheckCircle2 aria-hidden="true" className="h-3.5 w-3.5 text-black" />
+                      Derivion Standard
                     </p>
-                    <div className="pt-3 mt-3 border-t border-[#D9D9D9]/50 flex items-center gap-1.5 text-[11px] text-[#000000] font-semibold">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C20F42]" />
-                      <span>Derivion Standard</span>
-                    </div>
-                  </div>
+                  </AnimateOnScroll>
                 ))}
-              </div>
+              </ul>
             </div>
-          </AnimateOnScroll>
-        </section>
+          </Panel>
 
-        {/* ─── Interactive Curriculum Section ─── */}
-        <section id="curriculum" className="w-full bg-[#F7F7F5] text-[#111111] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#D9D9D9]">
-          <AnimateOnScroll animation="fade-up" duration={700} className="max-w-7xl mx-auto space-y-10">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div className="space-y-2">
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                  Comprehensive Syllabus
-                </span>
-                <h2
-                  className="text-3xl sm:text-4xl font-medium tracking-tight text-[#111111]"
-                  style={{ fontFamily: "var(--font-serif)" }}
-                >
-                  Curriculum <span className="italic font-normal text-[#C20F42]">Architecture</span>
-                </h2>
+          {/* ─── Curriculum ─── */}
+          <Panel id="curriculum" labelledBy="curriculum-heading" className={anchorOffset}>
+            <AnimateOnScroll animation="fade-up">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                <div>
+                  <span className="d-label">Comprehensive syllabus</span>
+                  <h2 id="curriculum-heading" className="type-display mt-4 text-[2rem] sm:text-5xl">
+                    Curriculum <span className="text-[#A3A3A3]">architecture</span>
+                  </h2>
+                </div>
+                <p className="max-w-md text-[0.9375rem] leading-relaxed text-[#525252]">
+                  Structured into progressive modules with hands-on scenario analysis, habit drills, and concrete reflection milestones.
+                </p>
               </div>
-              <p className="text-xs sm:text-sm text-[#525252] max-w-md">
-                Structured into progressive modules with hands-on scenario analysis, habit drills, and concrete reflection milestones.
-              </p>
-            </div>
+            </AnimateOnScroll>
 
-            {/* Module Tabs Nav */}
-            <div className="flex items-center gap-2">
+            {/* Module tabs */}
+            <div className="mt-8 flex items-center gap-2">
               {programme.curriculum.length > 3 && (
                 <button
                   type="button"
                   onClick={() => scrollModuleTabs(-1)}
                   aria-label="Scroll curriculum modules left"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D9D9D9] bg-white text-[#525252] transition-colors hover:border-[#ED1654] hover:text-[#C20F42] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ED1654]"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F5F5F3] text-black transition-colors hover:bg-black hover:text-white"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -454,7 +363,7 @@ export default function ProgramDetailClient({
                 ref={moduleTabsRef}
                 role="group"
                 aria-label="Curriculum modules"
-                className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth pb-2"
+                className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto scroll-smooth rounded-full bg-[#F5F5F3] p-1.5"
               >
                 {programme.curriculum.map((mod, mIdx) => (
                   <button
@@ -470,18 +379,15 @@ export default function ProgramDetailClient({
                     }}
                     aria-pressed={activeModuleIndex === mIdx}
                     aria-controls={`module-panel-${mIdx}`}
-                    className={`relative px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold transition-all duration-300 shrink-0 flex items-center gap-2 ${activeModuleIndex === mIdx
-                      ? "bg-[#D6124B] text-white border border-[#D6124B] shadow-lg shadow-[#D6124B]/25 ring-2 ring-[#D6124B]/20"
-                      : "bg-white text-[#525252] border border-[#D9D9D9] hover:border-[#D6124B]/50 hover:bg-[#D6124B]/5 hover:text-[#C20F42]"
-                      }`}
+                    className={`flex h-10 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors ${
+                      activeModuleIndex === mIdx ? "bg-black text-white" : "text-[#525252] hover:bg-white hover:text-black"
+                    }`}
                   >
-                    <span className="font-bold">{mod.number}</span>
-
+                    <span>{mod.number}</span>
                     <span
-                      className={`hidden sm:inline font-normal text-xs ${activeModuleIndex === mIdx
-                          ? "text-white/80"
-                          : "text-[#737373]"
-                        }`}
+                      className={`hidden text-xs font-normal sm:inline ${
+                        activeModuleIndex === mIdx ? "text-white/70" : "text-[#737373]"
+                      }`}
                     >
                       • {mod.duration}
                     </span>
@@ -493,76 +399,55 @@ export default function ProgramDetailClient({
                   type="button"
                   onClick={() => scrollModuleTabs(1)}
                   aria-label="Scroll curriculum modules right"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D9D9D9] bg-white text-[#525252] transition-colors hover:border-[#ED1654] hover:text-[#C20F42] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ED1654]"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F5F5F3] text-black transition-colors hover:bg-black hover:text-white"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
               )}
             </div>
 
-            {/* Module Cards — all rendered so every module is in the HTML; inactive ones are hidden */}
-            <div>
+            {/* Module panels: all rendered so every module is in the HTML; inactive ones are hidden */}
+            <div className="mt-4">
               {programme.curriculum.map((mod, mIdx) => (
                 <div
                   key={mIdx}
                   id={`module-panel-${mIdx}`}
                   hidden={activeModuleIndex !== mIdx}
-                  className="bg-white border border-[#E6E6E6] rounded-3xl p-6 sm:p-10 shadow-xl space-y-8 animate-in fade-in duration-300">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6E6E6] pb-6">
-                    <div>
-                      <span className="text-xs font-bold text-[#C20F42] uppercase tracking-wider block mb-1">
-                        {mod.number} — {mod.duration}
-                      </span>
-                      <h3
-                        className="text-2xl sm:text-3xl font-medium text-[#111111]"
-                        style={{ fontFamily: "var(--font-serif)" }}
-                      >
-                        {mod.title}
-                      </h3>
-                    </div>
+                  className="rounded-[1.75rem] border border-[#ECECEC] p-5 animate-in fade-in duration-300 sm:p-8"
+                >
+                  <div className="border-b border-[#ECECEC] pb-6">
+                    <span className="tabular text-sm font-medium text-[#C20F42]">
+                      {mod.number} — {mod.duration}
+                    </span>
+                    <h3 className="type-heading mt-2 text-2xl sm:text-3xl">{mod.title}</h3>
+                    <p className="mt-4 max-w-3xl text-[0.9375rem] leading-relaxed text-[#525252]">{mod.description}</p>
                   </div>
 
-                  <p className="text-sm sm:text-base text-[#525252] font-light leading-relaxed">
-                    {mod.description}
-                  </p>
-
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
-                    {/* Topics Covered */}
-                    <div className="lg:col-span-7 space-y-3">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#111111]">
-                        Topics &amp; Episodes
-                      </h4>
-                      <ul className="space-y-2.5">
+                  <div className="mt-6 grid gap-6 lg:grid-cols-12">
+                    <div className="lg:col-span-7">
+                      <h4 className="text-sm font-semibold">Topics &amp; episodes</h4>
+                      <ul className="mt-4 space-y-3">
                         {mod.topics.map((t, tIdx) => (
-                          <li key={tIdx} className="flex items-start gap-3 text-xs sm:text-sm text-[#525252]">
-                            <CheckCircle2 className="w-4 h-4 text-[#C20F42] shrink-0 mt-0.5" />
+                          <li key={tIdx} className="flex items-start gap-3 text-[0.9375rem] leading-relaxed text-[#404040]">
+                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F5F5F3]">
+                              <Check aria-hidden="true" className="h-3 w-3" />
+                            </span>
                             <span>{t}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    {/* Hands-On Project & Skills */}
-                    <div className="lg:col-span-5 space-y-4 bg-[#F7F7F5] p-5 sm:p-6 rounded-2xl border border-[#E6E6E6]">
-                      <div className="space-y-1.5">
-                        <span className="text-[10px] font-bold text-[#C20F42] uppercase tracking-widest block">
-                          Milestone Project / Drill
-                        </span>
-                        <p className="text-xs sm:text-sm text-[#111111] font-medium leading-relaxed">
-                          {mod.project}
-                        </p>
+                    <div className="d-tile space-y-5 p-5 sm:p-6 lg:col-span-5">
+                      <div>
+                        <span className="text-xs font-semibold text-[#C20F42]">Milestone project / drill</span>
+                        <p className="mt-2 text-[0.9375rem] font-medium leading-relaxed">{mod.project}</p>
                       </div>
-
-                      <div className="space-y-2 pt-2 border-t border-[#E6E6E6]">
-                        <span className="text-[10px] font-bold text-[#525252] uppercase tracking-widest block">
-                          Core Competencies
-                        </span>
-                        <div className="flex flex-wrap gap-2">
+                      <div className="border-t border-black/10 pt-5">
+                        <span className="text-xs font-semibold text-[#525252]">Core competencies</span>
+                        <div className="mt-3 flex flex-wrap gap-2">
                           {mod.skills.map((skill, sIdx) => (
-                            <span
-                              key={sIdx}
-                              className="px-2.5 py-1 rounded-md text-[11px] font-medium bg-white text-[#111111] border border-[#E6E6E6]"
-                            >
+                            <span key={sIdx} className="rounded-full bg-white px-3 py-1.5 text-xs font-medium">
                               {skill}
                             </span>
                           ))}
@@ -573,379 +458,255 @@ export default function ProgramDetailClient({
                 </div>
               ))}
             </div>
-          </AnimateOnScroll>
-        </section>
+          </Panel>
 
-        {/* ─── Assessment (ISFT awards; from the course brochures) ─── */}
-        {assessment && (
-          <section
-            id="assessment"
-            className="w-full bg-white text-[#111111] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#D9D9D9]"
-          >
-            <AnimateOnScroll animation="fade-up" duration={700} className="max-w-7xl mx-auto space-y-8">
-              <div className="space-y-2">
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                  How You&apos;re Assessed
-                </span>
-                <h2
-                  className="text-3xl sm:text-4xl font-medium tracking-tight text-[#111111]"
-                  style={{ fontFamily: "var(--font-serif)" }}
-                >
-                  Assessment <span className="italic font-normal text-[#C20F42]">Format</span>
-                </h2>
-              </div>
-              <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* ─── Assessment (ISFT awards; from the course brochures) ─── */}
+          {assessment && (
+            <Panel id="assessment" labelledBy="assessment-heading" className={anchorOffset}>
+              <AnimateOnScroll animation="fade-up">
+                <SectionHeading id="assessment-heading" label="How you're assessed" title="Assessment" muted="format" />
+              </AnimateOnScroll>
+              <ul className="mt-10 grid gap-4 md:grid-cols-3">
                 {[
                   { label: isSeries ? "Module quizzes" : "Unit tests", text: assessment.unitTest },
                   { label: isSeries ? "Projects & final case" : "Final written task", text: assessment.finalTask },
                   { label: "Marking", text: assessment.marking },
-                ].map((item) => (
-                  <li
-                    key={item.label}
-                    className="p-6 rounded-2xl bg-[#F7F7F5] border border-[#E6E6E6] space-y-2"
-                  >
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#C20F42]">
-                      {item.label}
-                    </h3>
-                    <p className="text-sm text-[#525252] leading-relaxed">{item.text}</p>
-                  </li>
+                ].map((item, i) => (
+                  <AnimateOnScroll as="li" key={item.label} animation="fade-up" delay={i * 100} className="d-tile p-6">
+                    <span className="type-display tabular text-3xl text-[#D9D9D9]">0{i + 1}</span>
+                    <h3 className="type-heading mt-5 text-lg">{item.label}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#525252]">{item.text}</p>
+                  </AnimateOnScroll>
                 ))}
               </ul>
-            </AnimateOnScroll>
-          </section>
-        )}
+            </Panel>
+          )}
 
-        {/* ─── Harvest Behavioural Finance Case Studies (When Applicable) ─── */}
-        {programme.caseStudies && programme.caseStudies.length > 0 && (
-          <section id="case-studies" className="w-full bg-[#F7F7F5] text-[#111111] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#D9D9D9]">
-            <AnimateOnScroll animation="fade-up" duration={700} className="max-w-7xl mx-auto space-y-10">
-              <div className="space-y-2 max-w-3xl">
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                  Empirical Risk Analysis
-                </span>
-                <h2
-                  className="text-3xl sm:text-4xl font-medium tracking-tight text-[#111111]"
-                  style={{ fontFamily: "var(--font-serif)" }}
-                >
-                  Reconstructed <span className="italic font-normal text-[#C20F42]">Case Studies</span>
-                </h2>
-                <p className="text-xs sm:text-sm text-[#525252] leading-relaxed">
-                  Historical autopsies of real-world market collapses, hidden risk, and impossible-yield schemes integrated into the curriculum to teach the anatomy of financial failure.
-                </p>
-              </div>
+          {/* ─── Case studies (when applicable) ─── */}
+          {programme.caseStudies && programme.caseStudies.length > 0 && (
+            <Panel id="case-studies" labelledBy="case-studies-heading" className={anchorOffset}>
+              <AnimateOnScroll animation="fade-up">
+                <SectionHeading
+                  id="case-studies-heading"
+                  label="Empirical risk analysis"
+                  title="Reconstructed"
+                  muted="case studies"
+                  description="Historical autopsies of real-world market collapses, hidden risk, and impossible-yield schemes integrated into the curriculum to teach the anatomy of financial failure."
+                />
+              </AnimateOnScroll>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {programme.caseStudies.map((cs, cIdx) => (
-                  <div
+                  <AnimateOnScroll
+                    as="li"
                     key={cIdx}
-                    className="p-6 rounded-3xl bg-white border border-[#E6E6E6] flex flex-col justify-between space-y-4 hover:border-[#ED1654] transition-colors shadow-sm"
+                    animation="fade-up"
+                    delay={(cIdx % 3) * 100}
+                    className="flex flex-col rounded-[1.75rem] border border-[#ECECEC] bg-white p-6"
                   >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-[10px] font-bold text-[#C20F42] uppercase tracking-widest">
-                          Case 0{cIdx + 1}
-                        </span>
-                        <BookOpen className="w-4 h-4 text-[#737373]" />
-                      </div>
-                      <h3 className="text-lg font-bold text-[#111111] leading-snug">
-                        {cs.title}
-                      </h3>
-                      <p className="text-xs text-[#C20F42] font-medium">
-                        {cs.subtitle}
-                      </p>
-                      <p className="text-xs text-[#525252] leading-relaxed pt-2 border-t border-[#E6E6E6]">
-                        {cs.description}
-                      </p>
+                    <div className="flex items-center justify-between">
+                      <span className="rounded-full bg-[#F5F5F3] px-3 py-1 text-xs font-semibold">Case 0{cIdx + 1}</span>
+                      <BookOpen aria-hidden="true" className="h-4 w-4 text-[#737373]" />
                     </div>
-
-                    <div className="p-3 rounded-xl bg-[#F7F7F5] border border-[#E6E6E6] text-[11px] text-[#111111]">
-                      <span className="font-semibold text-[#C20F42] block mb-0.5">Core Takeaway:</span>
+                    <h3 className="type-heading mt-5 text-xl leading-snug">{cs.title}</h3>
+                    <p className="mt-1 text-sm font-medium text-[#C20F42]">{cs.subtitle}</p>
+                    <p className="mt-4 text-sm leading-relaxed text-[#525252]">{cs.description}</p>
+                    <div className="d-tile mt-auto p-4 text-sm leading-relaxed">
+                      <span className="mb-1 block text-xs font-semibold text-[#525252]">Core takeaway</span>
                       {cs.keyTakeaway}
                     </div>
-                  </div>
+                  </AnimateOnScroll>
                 ))}
-              </div>
+              </ul>
+            </Panel>
+          )}
+
+          {/* ─── Learning tools ─── */}
+          <Panel id="tools" labelledBy="tools-heading" className={anchorOffset}>
+            <AnimateOnScroll animation="fade-up">
+              <SectionHeading
+                id="tools-heading"
+                label="Learning ecosystem"
+                title="Practical learning"
+                muted="tools & worksheets"
+                description="Derivion provides structured toolkits, calculators, and verification workflows so learners apply principles directly to their screens and accounts."
+              />
             </AnimateOnScroll>
-          </section>
-        )}
 
-        {/* ─── Learning Tools & Environment ─── */}
-        <section id="tools" className="w-full bg-white text-[#000000] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#D9D9D9]">
-          <AnimateOnScroll animation="fade-up" duration={700} className="max-w-7xl mx-auto space-y-10">
-            <div className="max-w-3xl space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                Learning Ecosystem
-              </span>
-              <h2
-                className="text-3xl sm:text-4xl font-medium tracking-tight text-[#000000]"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Practical Learning <span className="italic font-normal text-[#C20F42]">Tools &amp; Worksheets</span>
-              </h2>
-              <p className="text-sm sm:text-base text-[#111111] leading-relaxed">
-                Derivion provides structured toolkits, calculators, and verification workflows so learners apply principles directly to their screens and accounts.
-              </p>
-            </div>
-
-            {/* Tool Badges */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {programme.toolsAndPlatforms.map((tool, idx) => (
-                <div
+                <AnimateOnScroll
+                  as="li"
                   key={idx}
-                  className="p-5 rounded-2xl bg-white text-[#111111] border border-[#E6E6E6] flex items-center justify-between shadow-sm hover:border-[#ED1654] transition-colors"
+                  animation="fade-up"
+                  delay={(idx % 4) * 100}
+                  className="d-tile flex items-center justify-between gap-3 p-5"
                 >
-                  <span className="text-xs sm:text-sm font-semibold">{tool}</span>
-                  <Cpu className="w-4 h-4 text-[#C20F42] shrink-0 ml-2" />
-                </div>
+                  <span className="text-sm font-semibold">{tool}</span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white">
+                    <Cpu aria-hidden="true" className="h-4 w-4" />
+                  </span>
+                </AnimateOnScroll>
               ))}
-            </div>
-          </AnimateOnScroll>
-        </section>
+            </ul>
+          </Panel>
 
-        {/* ─── Curriculum Mentors ─── */}
-        {/* <section id="faculty" className="w-full bg-white text-[#000000] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#D9D9D9]">
-          <AnimateOnScroll animation="fade-up" duration={700} className="max-w-7xl mx-auto space-y-10">
-            <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                Curriculum Stewardship
-              </span>
-              <h2
-                className="text-3xl sm:text-4xl font-medium tracking-tight text-[#000000]"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Curriculum <span className="italic font-normal text-[#C20F42]">Mentorship</span>
-              </h2>
-              <p className="text-xs sm:text-sm text-[#111111] max-w-xl">
-                Guided by Derivion&apos;s multidisciplinary faculty across financial economics, digital psychology, and cybersecurity.
-              </p>
-            </div>
+          {/* ─── Competencies & reflex outcomes ─── */}
+          <Panel id="outcomes" labelledBy="outcomes-heading" className={anchorOffset}>
+            <AnimateOnScroll animation="fade-up">
+              <SectionHeading id="outcomes-heading" label="Competency outcomes" title="Key reflexes &" muted="capability pillars" />
+            </AnimateOnScroll>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {programme.mentors.map((mentor, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white text-[#111111] border border-[#E6E6E6] rounded-3xl p-6 sm:p-8 flex flex-col justify-between hover:border-[#D1D1D1] transition-all duration-300 shadow-sm"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <h3 className="text-xl font-bold text-[#111111]">{mentor.name}</h3>
-                        <p className="text-xs text-[#C20F42] font-medium">{mentor.role}</p>
-                        <p className="text-xs text-[#525252]">{mentor.pastOrg}</p>
-                      </div>
-                      <div className="w-14 h-14 rounded-2xl overflow-hidden relative bg-[#F2F2F2] shrink-0 border border-[#E6E6E6]">
-                        <Image
-                          src={mentor.image}
-                          alt={mentor.name}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 25vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    </div>
-                    <p className="text-xs sm:text-sm text-[#525252] font-light leading-relaxed">
-                      {mentor.bio}
-                    </p>
-                  </div>
-
-                  <div className="pt-6 mt-6 border-t border-[#E6E6E6] flex items-center justify-between text-xs text-[#525252]">
-                    <span>Derivion Academic Faculty</span>
-                    <span className="text-[#C20F42] font-medium">Active Cohort Support</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </AnimateOnScroll>
-        </section> */}
-
-        {/* ─── Competencies & Reflex Outcomes ─── */}
-        <section id="outcomes" className="w-full bg-[#F7F7F5] text-[#111111] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#D9D9D9]">
-          <AnimateOnScroll animation="fade-up" duration={700} className="max-w-7xl mx-auto space-y-10">
-            <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                Competency Outcomes
-              </span>
-              <h2
-                className="text-3xl sm:text-4xl font-medium tracking-tight text-[#111111]"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Key Reflexes &amp; <span className="italic font-normal text-[#C20F42]">Capability Pillars</span>
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {programme.careerPaths.map((career, idx) => (
-                <div
+                <AnimateOnScroll
+                  as="li"
                   key={idx}
-                  className="p-6 rounded-2xl bg-white border border-[#E6E6E6] hover:border-[#ED1654] transition-all duration-300 space-y-3 shadow-sm"
+                  animation="fade-up"
+                  delay={(idx % 3) * 100}
+                  className="group flex flex-col rounded-[1.75rem] border border-[#ECECEC] bg-white p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_40px_-28px_rgba(0,0,0,0.3)]"
                 >
-                  <div className="flex items-center justify-between">
-                    <ShieldCheck className="w-5 h-5 text-[#C20F42]" />
-                    <span className="px-2.5 py-1 rounded bg-[#F7F7F5] text-[#111111] text-xs font-bold border border-[#E6E6E6]">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F5F3] transition-colors group-hover:bg-[#ED1654] group-hover:text-white">
+                      <ShieldCheck aria-hidden="true" className="h-[1.125rem] w-[1.125rem]" />
+                    </span>
+                    <span className="rounded-full bg-[#A8FF24] px-3 py-1 text-xs font-semibold text-black">
                       {career.avgCtc}
                     </span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-[#111111]">
-                    {career.role}
-                  </h3>
-                  <p className="text-xs text-[#525252] leading-relaxed">
-                    {career.description}
-                  </p>
-                </div>
+                  <h3 className="type-heading mt-6 text-lg">{career.role}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#525252]">{career.description}</p>
+                </AnimateOnScroll>
               ))}
-            </div>
-          </AnimateOnScroll>
-        </section>
+            </ul>
+          </Panel>
 
-        {/* ─── Admissions Roadmap ─── */}
-        <section id="admissions" className="w-full bg-white text-[#000000] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#D9D9D9]">
-          <AnimateOnScroll animation="fade-up" duration={700} className="max-w-7xl mx-auto space-y-10">
-            <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                Enrollment Process
-              </span>
-              <h2
-                className="text-3xl sm:text-4xl font-medium tracking-tight text-[#000000]"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                How to <span className="italic font-normal text-[#C20F42]">Join</span>
-              </h2>
-              <p className="text-xs sm:text-sm text-[#111111] max-w-lg">
-                Cohorts are scheduled regularly with dedicated timings for individual learners, school batches, and professional groups.
-              </p>
-            </div>
+          {/* ─── Admissions roadmap ─── */}
+          <Panel id="admissions" labelledBy="admissions-heading" className={anchorOffset}>
+            <AnimateOnScroll animation="fade-up">
+              <SectionHeading
+                id="admissions-heading"
+                label="Enrollment process"
+                title="How to"
+                muted="join"
+                description="Cohorts are scheduled regularly with dedicated timings for individual learners, school batches, and professional groups."
+              />
+            </AnimateOnScroll>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <ol className="mt-10 grid gap-4 sm:grid-cols-3">
               {programme.admissionSteps.map((step, idx) => (
-                <div
+                <AnimateOnScroll
+                  as="li"
                   key={idx}
-                  className="p-6 rounded-2xl border border-[#D9D9D9] bg-[#D9D9D9]/10 relative flex flex-col justify-between space-y-4"
+                  animation="fade-up"
+                  delay={idx * 100}
+                  className="d-tile relative flex flex-col p-6"
                 >
-                  <div className="space-y-2">
-                    <div className="w-10 h-10 rounded-full bg-[#D6124B] text-white flex items-center justify-center text-sm font-bold shadow-sm">
-                      {step.step}
-                    </div>
-                    <h3 className="text-base font-bold text-[#000000]">
-                      {step.title}
-                    </h3>
-                    <p className="text-xs text-[#111111] leading-relaxed">
-                      {step.description}
-                    </p>
-                  </div>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C20F42]">
-                    Step {step.step}
+                  <span className="tabular flex h-11 w-11 items-center justify-center rounded-full bg-black text-sm font-semibold text-white">
+                    {step.step}
                   </span>
-                </div>
+                  <h3 className="type-heading mt-6 text-lg">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#525252]">{step.description}</p>
+                  <span className="mt-auto pt-6 text-xs font-semibold text-[#C20F42]">Step {step.step}</span>
+                </AnimateOnScroll>
               ))}
-            </div>
-          </AnimateOnScroll>
-        </section>
+            </ol>
+          </Panel>
 
-        {/* ─── Frequently Asked Questions ─── */}
-        <section id="faq" className="w-full bg-[#F7F7F5] text-[#111111] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#D9D9D9]">
-          <AnimateOnScroll animation="fade-up" duration={700} className="max-w-4xl mx-auto space-y-8">
-            <div className="text-center space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                Clear Answers
-              </span>
-              <h2
-                className="text-3xl sm:text-4xl font-medium tracking-tight text-[#111111]"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Programme <span className="italic font-normal text-[#C20F42]">FAQs</span>
-              </h2>
-            </div>
-
-            <div className="space-y-3">
-              {programme.faqs.map((faq, fIdx) => (
-                <div
-                  key={fIdx}
-                  className="border border-[#E6E6E6] bg-white rounded-2xl overflow-hidden transition-all duration-200 shadow-sm"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqIndex(openFaqIndex === fIdx ? null : fIdx)}
-                    aria-expanded={openFaqIndex === fIdx}
-                    aria-controls={`faq-answer-${programme.slug}-${fIdx}`}
-                    className="w-full flex items-center justify-between p-5 text-left text-sm sm:text-base font-semibold text-[#111111] hover:text-[#C20F42]"
-                  >
-                    <span>{faq.question}</span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-[#737373] transition-transform duration-200 shrink-0 ml-4 ${openFaqIndex === fIdx ? "rotate-180 text-[#C20F42]" : ""
-                        }`}
-                    />
-                  </button>
-
-                  <div
-                    id={`faq-answer-${programme.slug}-${fIdx}`}
-                    hidden={openFaqIndex !== fIdx}
-                    className="px-5 pb-5 text-xs sm:text-sm text-[#525252] font-light leading-relaxed border-t border-[#E6E6E6] pt-3"
-                  >
-                    {faq.answer}
-                  </div>
-                </div>
-              ))}
-            </div>
-            {programme.category === "ISFT Awards" && (
-              <aside
-                aria-label="Qualification notice"
-                className="rounded-2xl border border-[#E6E6E6] bg-white p-5 text-xs sm:text-sm text-[#525252] leading-relaxed"
-              >
-                <p>
-                  ISFT awards are bespoke qualifications accredited by OCN London. Bespoke qualifications are not
-                  regulated by Ofqual.{" "}
-                  <Link
-                    href="/about#qualifications"
-                    className="font-medium text-[#C20F42] underline underline-offset-2 hover:text-[#B50F40]"
-                  >
-                    About our qualifications
-                  </Link>
-                </p>
-              </aside>
-            )}
-          </AnimateOnScroll>
-        </section>
-
-        {/* ─── Related Programmes & Guides ─── */}
-        {(relatedProgrammes.length > 0 || relatedGuides.length > 0) && (
-          <section
-            id="related-programmes"
-            className="w-full bg-white text-[#111111] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#D9D9D9]"
-          >
-            <div className="max-w-7xl mx-auto space-y-10">
-              <div className="space-y-2">
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                  Continue Exploring
-                </span>
-                <h2
-                  className="text-3xl sm:text-4xl font-medium tracking-tight text-[#111111]"
-                  style={{ fontFamily: "var(--font-serif)" }}
-                >
-                  Related <span className="italic font-normal text-[#C20F42]">Programmes</span>
+          {/* ─── FAQs ─── */}
+          <Panel id="faq" labelledBy="faq-heading" className={anchorOffset}>
+            <div className="grid gap-10 lg:grid-cols-12">
+              <AnimateOnScroll animation="fade-up" className="lg:col-span-4">
+                <span className="d-label">Clear answers</span>
+                <h2 id="faq-heading" className="type-display mt-4 text-[2rem] sm:text-5xl">
+                  Programme <span className="text-[#A3A3A3]">FAQs</span>
                 </h2>
-              </div>
+                <p className="mt-5 text-[0.9375rem] leading-relaxed text-[#525252]">
+                  Can&apos;t find what you need?{" "}
+                  <Link href={contactHref} className="d-link font-semibold text-black">
+                    Ask our admissions team
+                  </Link>
+                  .
+                </p>
+              </AnimateOnScroll>
 
-              <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="lg:col-span-8">
+                <ul className="divide-y divide-[#ECECEC] border-y border-[#ECECEC]">
+                  {programme.faqs.map((faq, fIdx) => {
+                    const open = openFaqIndex === fIdx;
+                    return (
+                      <li key={fIdx}>
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaqIndex(open ? null : fIdx)}
+                          aria-expanded={open}
+                          aria-controls={`faq-answer-${programme.slug}-${fIdx}`}
+                          className="flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold sm:text-lg"
+                        >
+                          <span>{faq.question}</span>
+                          <span
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
+                              open ? "bg-black text-white" : "bg-[#F5F5F3] text-black"
+                            }`}
+                          >
+                            <ChevronDown
+                              aria-hidden="true"
+                              className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+                            />
+                          </span>
+                        </button>
+                        <div
+                          id={`faq-answer-${programme.slug}-${fIdx}`}
+                          hidden={!open}
+                          className="max-w-3xl pb-6 pr-12 text-[0.9375rem] leading-relaxed text-[#525252]"
+                        >
+                          {faq.answer}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                {programme.category === "ISFT Awards" && (
+                  <aside
+                    aria-label="Qualification notice"
+                    className="d-tile mt-6 p-5 text-sm leading-relaxed text-[#525252]"
+                  >
+                    <p>
+                      ISFT awards are bespoke qualifications accredited by OCN London. Bespoke qualifications are not
+                      regulated by Ofqual.{" "}
+                      <Link href="/about#qualifications" className="d-link font-medium text-black">
+                        About our qualifications
+                      </Link>
+                    </p>
+                  </aside>
+                )}
+              </div>
+            </div>
+          </Panel>
+
+          {/* ─── Related programmes & guides ─── */}
+          {(relatedProgrammes.length > 0 || relatedGuides.length > 0) && (
+            <Panel id="related-programmes" labelledBy="related-heading" className={anchorOffset}>
+              <SectionHeading id="related-heading" label="Continue exploring" title="Related" muted="programmes" />
+
+              <ul className="mt-10 grid gap-4 md:grid-cols-3">
                 {relatedProgrammes.map((related) => (
                   <li key={related.slug}>
                     <Link
                       href={`/programs/${related.slug}`}
-                      className="group flex h-full flex-col justify-between gap-4 rounded-2xl border border-[#E6E6E6] bg-white p-6 shadow-sm transition-all duration-300 hover:border-[#ED1654]"
+                      className="group flex h-full flex-col rounded-[1.75rem] border border-[#ECECEC] bg-white p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_28px_48px_-28px_rgba(0,0,0,0.3)]"
                     >
-                      <div className="space-y-2">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-[#C20F42]">
-                          {related.category} • {related.targetAge}
-                        </span>
-                        <h3 className="text-base sm:text-lg font-bold text-[#111111] group-hover:text-[#C20F42] transition-colors">
-                          {related.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-[#525252] leading-relaxed line-clamp-3">
-                          {related.description}
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C20F42]">
+                      <span className="text-xs font-medium text-[#737373]">
+                        {related.category} • {related.targetAge}
+                      </span>
+                      <h3 className="type-heading mt-3 text-xl leading-snug">{related.title}</h3>
+                      <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[#737373]">{related.description}</p>
+                      <span className="mt-auto flex items-center justify-between pt-6 text-sm font-semibold">
                         View programme
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F5F3] transition-colors group-hover:bg-[#ED1654] group-hover:text-white">
+                          <ArrowUpRight className="h-4 w-4" />
+                        </span>
                       </span>
                     </Link>
                   </li>
@@ -953,64 +714,62 @@ export default function ProgramDetailClient({
               </ul>
 
               {relatedGuides.length > 0 && (
-                <div className="space-y-3">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#111111]">
-                    Related guides
-                  </h3>
-                  <ul className="space-y-2">
+                <div className="mt-10 border-t border-[#ECECEC] pt-8">
+                  <h3 className="text-sm font-semibold">Related guides</h3>
+                  <ul className="mt-4 flex flex-wrap gap-2">
                     {relatedGuides.map((guide) => (
                       <li key={guide.slug}>
                         <Link
                           href={`/learn/${guide.slug}`}
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#111111] underline underline-offset-2 hover:text-[#C20F42]"
+                          className="group inline-flex items-center gap-2 rounded-full bg-[#F5F5F3] px-4 py-2.5 text-sm font-medium transition-colors hover:bg-black hover:text-white"
                         >
                           {guide.title}
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
                         </Link>
                       </li>
                     ))}
                   </ul>
                 </div>
               )}
+            </Panel>
+          )}
+
+          {/* ─── Bottom CTA ─── */}
+          <section aria-labelledby="programme-cta-heading" className="w-full py-2 sm:py-3">
+            <div className="d-container">
+              <AnimateOnScroll
+                animation="fade-up"
+                className="relative flex flex-col items-start gap-8 overflow-hidden rounded-[2rem] bg-[#D6124B] px-5 py-10 text-white sm:rounded-[2.5rem] sm:px-10 sm:py-14 md:flex-row md:items-center md:justify-between"
+              >
+                <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/10 blur-2xl" />
+                <div className="relative max-w-2xl">
+                  <h2 id="programme-cta-heading" className="type-display text-[2rem] sm:text-5xl">
+                    Ready to join <span className="text-white/60">{programme.title}</span>?
+                  </h2>
+                  <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/85">
+                    {programme.comingSoon
+                      ? "This programme is launching soon. Register your interest and we will let you know when enrolment opens."
+                      : programme.enrollUrl
+                        ? "Enrolment is open now on the Derivion Academy LMS. Start learning at your own pace."
+                        : `Next cohort starts in ${programme.nextCohort}. Cohort sizes are intentionally limited.`}
+                  </p>
+                </div>
+
+                <div className="relative w-full sm:w-auto">
+                  {renderEnrollLink(
+                    "Enroll in Cohort",
+                    "d-btn w-full bg-white text-black hover:bg-[#F5F5F3] sm:w-auto"
+                  )}
+                </div>
+              </AnimateOnScroll>
             </div>
           </section>
-        )}
-
-        {/* ─── Bottom CTA Banner ─── */}
-        <section className="w-full bg-[#F7F7F5] py-14 px-4 sm:px-8 text-[#111111] border-t border-[#D9D9D9]">
-          <AnimateOnScroll animation="fade-up" duration={700} className="max-w-7xl mx-auto bg-white border border-[#E6E6E6] rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
-            <div className="space-y-2 max-w-2xl">
-              <h2
-                className="text-2xl sm:text-4xl tracking-tight text-[#111111]"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Ready to Join{" "}
-                <span className="italic font-normal text-[#C20F42]">
-                  {programme.title}
-                </span>?
-              </h2>
-              <p className="text-[#525252] text-xs sm:text-sm font-normal">
-                {programme.comingSoon
-                  ? "This programme is launching soon. Register your interest and we will let you know when enrolment opens."
-                  : programme.enrollUrl
-                    ? "Enrolment is open now on the Derivion Academy LMS. Start learning at your own pace."
-                    : `Next cohort starts in ${programme.nextCohort}. Cohort sizes are intentionally limited.`}
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-              {renderEnrollLink(
-                "Enroll in Cohort",
-                "w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#D6124B] hover:bg-[#B50F40] text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-xl active:scale-95"
-              )}
-            </div>
-          </AnimateOnScroll>
-        </section>
+        </div>
       </main>
 
       {isBrochureFormOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          className="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 p-3 backdrop-blur-sm sm:items-center sm:p-4"
           onClick={(event) => {
             if (event.target === event.currentTarget && !isSubmittingBrochureLead) {
               setIsBrochureFormOpen(false);
@@ -1026,37 +785,35 @@ export default function ProgramDetailClient({
             role="dialog"
             aria-modal="true"
             aria-labelledby="brochure-lead-title"
-            className="relative w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl sm:p-8"
+            className="relative max-h-[calc(100dvh-1.5rem)] w-full max-w-lg overflow-y-auto rounded-[2rem] bg-white p-6 shadow-2xl sm:p-8"
           >
             <button
               type="button"
               onClick={() => setIsBrochureFormOpen(false)}
               disabled={isSubmittingBrochureLead}
               aria-label="Close brochure form"
-              className="absolute right-5 top-5 rounded-full p-2 text-[#737373] transition-colors hover:bg-[#F5F5F5] hover:text-[#111111] disabled:opacity-50"
+              className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F5F3] text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </button>
-            <div className="mb-6 space-y-2 pr-8">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#C20F42]">
-                Get the brochure
-              </p>
-              <h2 id="brochure-lead-title" className="text-2xl font-semibold text-[#111111]">
+            <div className="mb-6 pr-12">
+              <span className="d-label">Get the brochure</span>
+              <h2 id="brochure-lead-title" className="type-heading mt-3 text-2xl">
                 {programme.title}
               </h2>
-              <p className="text-sm text-[#737373]">
+              <p className="mt-2 text-sm text-[#525252]">
                 Enter your contact details to download this programme brochure.
               </p>
             </div>
 
             <form onSubmit={submitBrochureLead} className="space-y-4">
               {brochureLeadError && (
-                <p role="alert" className="rounded-xl bg-[#D6124B]/10 px-4 py-3 text-sm text-[#C20F42]">
+                <p role="alert" className="rounded-2xl border border-[#ED1654]/30 bg-[#ED1654]/[0.06] px-4 py-3 text-sm text-[#C20F42]">
                   {brochureLeadError}
                 </p>
               )}
-              <div className="space-y-1.5">
-                <label htmlFor="brochure-full-name" className="text-sm font-medium text-[#374151]">
+              <div>
+                <label htmlFor="brochure-full-name" className="d-field-label">
                   Name
                 </label>
                 <input
@@ -1071,11 +828,11 @@ export default function ProgramDetailClient({
                   onChange={(event) =>
                     setBrochureLead({ ...brochureLead, fullName: event.target.value })
                   }
-                  className="w-full rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 text-base sm:text-sm text-[#111111] focus:border-[#ED1654] focus:outline-none"
+                  className="d-field"
                 />
               </div>
-              <div className="space-y-1.5">
-                <label htmlFor="brochure-phone" className="text-sm font-medium text-[#374151]">
+              <div>
+                <label htmlFor="brochure-phone" className="d-field-label">
                   Phone
                 </label>
                 <input
@@ -1089,11 +846,11 @@ export default function ProgramDetailClient({
                   onChange={(event) =>
                     setBrochureLead({ ...brochureLead, phone: event.target.value })
                   }
-                  className="w-full rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 text-base sm:text-sm text-[#111111] focus:border-[#ED1654] focus:outline-none"
+                  className="d-field"
                 />
               </div>
-              <div className="space-y-1.5">
-                <label htmlFor="brochure-email" className="text-sm font-medium text-[#374151]">
+              <div>
+                <label htmlFor="brochure-email" className="d-field-label">
                   Email
                 </label>
                 <input
@@ -1107,7 +864,7 @@ export default function ProgramDetailClient({
                   onChange={(event) =>
                     setBrochureLead({ ...brochureLead, email: event.target.value })
                   }
-                  className="w-full rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 text-base sm:text-sm text-[#111111] focus:border-[#ED1654] focus:outline-none"
+                  className="d-field"
                 />
               </div>
               <AgeConsent
@@ -1118,7 +875,7 @@ export default function ProgramDetailClient({
               <button
                 type="submit"
                 disabled={isSubmittingBrochureLead}
-                className="inline-flex w-full items-center justify-center rounded-full bg-[#D6124B] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#B50F40] disabled:cursor-not-allowed disabled:opacity-60"
+                className="d-btn d-btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmittingBrochureLead ? "Submitting..." : "Submit & Download"}
               </button>

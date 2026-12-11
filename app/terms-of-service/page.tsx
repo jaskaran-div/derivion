@@ -1,7 +1,7 @@
-import Link from "next/link";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import AnimateOnScroll from "@/app/components/AnimateOnScroll";
+import PageHeader from "@/app/components/PageHeader";
 import { BreadcrumbJsonLd } from "@/app/components/JsonLd";
 import { createPageMetadata } from "@/app/lib/seo";
 
@@ -71,7 +71,7 @@ const sections = [
 
 export default function TermsOfServicePage() {
   return (
-    <div className="min-h-screen bg-white text-[#000000] flex flex-col">
+    <div className="flex min-h-screen flex-col bg-[#F1F1EF] text-black">
       <BreadcrumbJsonLd
         items={[
           { name: "Home", pathname: "/" },
@@ -80,59 +80,66 @@ export default function TermsOfServicePage() {
       />
       <Navbar />
 
-      <div className="w-full bg-[#D9D9D9]/20 border-b border-[#D9D9D9]/60 py-3 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-[#737373]">
-          <Link href="/" className="hover:text-[#000000] transition-colors">
-            Home
-          </Link>
-          <span className="text-[#737373]">/</span>
-          <span className="text-[#000000] font-medium">Terms of Service</span>
-        </div>
-      </div>
+      <main id="main-content" className="flex-1 pb-6 sm:pb-8">
+        <PageHeader
+          crumbs={[{ name: "Home", href: "/" }, { name: "Terms of Service" }]}
+          label="Legal"
+          title="Terms of Service"
+          description={<p className="text-sm text-[#737373]">Last updated: November 2026</p>}
+        />
 
-      <main id="main-content" className="flex-1 px-4 py-12 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto space-y-8">
-          <AnimateOnScroll animation="fade-up" duration={600} className="space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-              Legal
-            </span>
-            <h1
-              className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#000000]"
-              style={{ fontFamily: "var(--font-serif)" }}
-            >
-              Terms of Service
-            </h1>
-            <p className="text-sm text-[#737373]">
-              Last updated: November 2026
-            </p>
-          </AnimateOnScroll>
+        <div className="d-container">
+          <div className="d-panel grid gap-10 px-5 py-10 sm:px-10 sm:py-14 lg:grid-cols-12">
+            <nav aria-label="On this page" className="hidden lg:col-span-4 lg:block">
+              <div className="sticky top-28">
+                <p className="d-label">On this page</p>
+                <ol className="mt-4 space-y-1 border-l border-[#ECECEC]">
+                  {sections.map((section) => (
+                    <li key={section.title}>
+                      <a
+                        href={`#${slugify(section.title)}`}
+                        className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-[#737373] transition-colors hover:border-black hover:text-black"
+                      >
+                        {section.title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </nav>
 
-          <AnimateOnScroll animation="fade-up" delay={150} duration={700}>
-            <div className="rounded-3xl border border-[#D9D9D9] bg-[#F7F7F7] p-6 sm:p-8 space-y-5">
-              <p className="text-sm leading-relaxed text-[#000000]">
+            <AnimateOnScroll animation="fade-up" className="space-y-10 lg:col-span-8">
+              <p className="text-base leading-relaxed text-black sm:text-lg">
                 These Terms of Service describe the responsibilities and expectations for using Derivion programmes, materials, and website services. Please read them carefully before engaging with our platform or enrolling in any programme.
               </p>
 
               {sections.map((section) => (
-                <div key={section.title} className="space-y-2">
-                  <h2 className="text-lg sm:text-xl font-bold text-[#000000]">{section.title}</h2>
-                  <p className="text-sm leading-relaxed text-[#404040]">{section.text}</p>
-                </div>
+                <section key={section.title} id={slugify(section.title)} className="scroll-mt-28 border-t border-[#ECECEC] pt-8">
+                  <h2 className="type-heading text-xl sm:text-2xl">{section.title}</h2>
+                  <p className="mt-4 text-[0.9375rem] leading-relaxed text-[#404040]">{section.text}</p>
+                </section>
               ))}
 
-              <div className="pt-4 border-t border-[#D9D9D9] text-xs text-[#737373]">
+              <div className="d-tile p-5 text-sm leading-relaxed text-[#525252]">
                 For questions regarding these terms, please contact{" "}
-                <a href="mailto:info@derivion.in" className="text-[#C20F42] font-medium hover:underline">
+                <a href="mailto:info@derivion.in" className="d-link font-semibold text-black">
                   info@derivion.in
                 </a>
                 .
               </div>
-            </div>
-          </AnimateOnScroll>
+            </AnimateOnScroll>
+          </div>
         </div>
       </main>
 
       <Footer />
     </div>
   );
+}
+
+function slugify(title: string) {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }

@@ -14,13 +14,13 @@ function renderInline(text: string): ReactNode[] {
 
     if (match[1]) {
       parts.push(
-        <strong key={index} className="font-semibold text-[#111111]">
+        <strong key={index} className="font-semibold text-black">
           {match[1]}
         </strong>,
       );
     } else {
       const [label, href] = [match[2], match[3]];
-      const className = "font-medium text-[#C20F42] underline underline-offset-2 hover:text-[#B50F40]";
+      const className = "d-link font-medium text-[#C20F42] hover:text-[#B50F40]";
       parts.push(
         href.startsWith("/") ? (
           <Link key={index} href={href} className={className}>
@@ -57,22 +57,22 @@ function Block({ block }: { block: ArticleBlock }) {
     }
     case "callout":
       return (
-        <div className="rounded-2xl border border-[#E6E6E6] bg-[#F7F7F5] p-5 space-y-1">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#C20F42]">{block.title}</p>
-          <p className="text-[#111111]">{renderInline(block.text)}</p>
+        <div className="d-tile space-y-2 p-5 sm:p-6">
+          <p className="d-label">{block.title}</p>
+          <p className="text-black">{renderInline(block.text)}</p>
         </div>
       );
     case "table":
       return (
-        <div className="overflow-x-auto rounded-2xl border border-[#E6E6E6]">
+        <div className="overflow-x-auto rounded-[1.25rem] border border-[#ECECEC]">
           <table className="w-full min-w-[520px] text-left text-sm">
-            <caption className="px-4 pt-4 text-left text-xs font-bold uppercase tracking-wider text-[#C20F42]">
+            <caption className="px-4 pt-4 text-left text-sm font-semibold text-black">
               {block.caption}
             </caption>
             <thead>
-              <tr className="border-b border-[#E6E6E6]">
+              <tr className="border-b border-[#ECECEC] bg-[#F5F5F3]">
                 {block.head.map((cell, index) => (
-                  <th key={index} scope="col" className="px-4 py-3 font-semibold text-[#111111]">
+                  <th key={index} scope="col" className="px-4 py-3 font-semibold text-black">
                     {cell}
                   </th>
                 ))}
@@ -80,7 +80,7 @@ function Block({ block }: { block: ArticleBlock }) {
             </thead>
             <tbody>
               {block.rows.map((row, rowIndex) => (
-                <tr key={rowIndex} className="border-b border-[#E6E6E6] last:border-0">
+                <tr key={rowIndex} className="border-b border-[#ECECEC] last:border-0">
                   {row.map((cell, cellIndex) => (
                     <td key={cellIndex} className="px-4 py-3 align-top">
                       {renderInline(cell)}
@@ -100,13 +100,10 @@ export default function ArticleContent({ sections }: { sections: ArticleSection[
     <div className="space-y-12">
       {sections.map((section) => (
         <section key={section.id} id={section.id} className="space-y-4 scroll-mt-28">
-          <h2
-            className="text-2xl sm:text-3xl font-medium tracking-tight text-[#111111]"
-            style={{ fontFamily: "var(--font-serif)" }}
-          >
+          <h2 className="type-heading text-2xl sm:text-[2rem]">
             {section.heading}
           </h2>
-          <div className="space-y-4 text-sm sm:text-base leading-relaxed text-[#404040]">
+          <div className="space-y-4 text-[0.9375rem] leading-relaxed text-[#404040] sm:text-base">
             {section.blocks.map((block, index) => (
               <Block key={index} block={block} />
             ))}

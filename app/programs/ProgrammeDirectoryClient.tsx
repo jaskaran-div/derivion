@@ -3,10 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Search, ArrowRight, Sparkles, Clock } from "lucide-react";
+import { Search, ArrowUpRight, Clock, Users } from "lucide-react";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import AnimateOnScroll from "@/app/components/AnimateOnScroll";
+import PageHeader from "@/app/components/PageHeader";
 import { PROGRAMMES, programmeHref, newTabProps } from "@/app/data/programmes";
 
 export default function ProgrammeDirectoryClient() {
@@ -29,172 +30,145 @@ export default function ProgrammeDirectoryClient() {
   });
 
   return (
-    <div className="min-h-screen bg-white text-[#111111] flex flex-col">
+    <div className="flex min-h-screen flex-col bg-[#F1F1EF] text-black">
       <Navbar />
 
-      <main id="main-content" className="flex-1">
-        {/* ─── Hero Section ─── */}
-        <section className="w-full bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-          <AnimateOnScroll animation="fade-up" duration={600} className="max-w-3xl space-y-4">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C20F42]">
-              <Sparkles className="w-4 h-4 text-[#C20F42]" />
-              <span>Derivion Academic Catalogue</span>
-            </div>
-
-            <h1
-              className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.1] text-[#111111]"
-              style={{ fontFamily: "var(--font-serif)" }}
-            >
-              Curated for Every Stage of{" "}
-              <span className="italic font-normal text-[#C20F42]">Financial &amp; Digital</span>{" "}
-              <span className="italic font-normal text-[#111111]">Capability</span>
-            </h1>
-
-            <p className="text-sm sm:text-base md:text-lg text-[#737373] leading-relaxed">
+      <main id="main-content" className="flex-1 pb-6 sm:pb-8">
+        <PageHeader
+          crumbs={[{ name: "Home", href: "/" }, { name: "Programmes" }]}
+          label="Derivion academic catalogue"
+          title="Curated for every stage of"
+          muted="financial & digital capability"
+          description={
+            <p>
               Explore Derivion&apos;s practitioner-crafted programmes designed to build safe instincts, screen hygiene, AI verification, and financial defence across youth and adulthood. Choose from literacy programmes for ages 9–11, 11–14 and adults, online ISFT awards accredited by OCN London, or the job-ready ISFT Series certificates in financial markets, technical analysis, derivatives and fixed income, and trader risk.
             </p>
-          </AnimateOnScroll>
+          }
+        />
 
-          {/* ─── Search & Category Filter Row ─── */}
-          <AnimateOnScroll animation="fade-up" delay={150} duration={600} className="mt-8 sm:mt-12 space-y-4">
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-              {/* Search input */}
-              <div className="relative w-full sm:max-w-md">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-                <input
-                  aria-label="Search programmes by topic, keyword, or age group"
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search by topic, keyword, or age group..."
-                  className="w-full pl-11 pr-4 py-3 rounded-full bg-[#F3F4F6] border border-[#E5E7EB] text-base sm:text-sm text-[#111111] placeholder-[#6B7280] focus:outline-none focus:border-[#ED1654] transition-colors"
-                />
+        <section aria-label="Programme catalogue" className="w-full text-black">
+          <div className="d-container">
+            <div className="d-panel px-4 py-8 sm:px-8 sm:py-10">
+              {/* ─── Search & category filter ─── */}
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div
+                  role="group"
+                  aria-label="Filter programmes by category"
+                  className="no-scrollbar flex w-full gap-1 overflow-x-auto rounded-full bg-[#F5F5F3] p-1.5 lg:w-max"
+                >
+                  {categories.map((category) => {
+                    const isActive = selectedCategory === category;
+                    return (
+                      <button
+                        key={category}
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => setSelectedCategory(category)}
+                        className={`h-10 shrink-0 rounded-full px-5 text-sm font-medium transition-colors ${
+                          isActive ? "bg-black text-white" : "text-[#525252] hover:bg-white hover:text-black"
+                        }`}
+                      >
+                        {category}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="relative w-full lg:max-w-sm">
+                  <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#737373]" />
+                  <input
+                    aria-label="Search programmes by topic, keyword, or age group"
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search by topic, keyword, or age group..."
+                    className="d-field !rounded-full pl-11"
+                  />
+                </div>
               </div>
 
-              {/* Counter tag */}
-              <div className="text-xs font-semibold text-[#6B7280]">
-                Showing <span className="text-[#111111] font-bold">{filteredProgrammes.length}</span> programmes
-              </div>
-            </div>
+              <p className="mt-6 text-sm text-[#737373]" aria-live="polite">
+                Showing <span className="tabular font-semibold text-black">{filteredProgrammes.length}</span> programmes
+              </p>
 
-            {/* Category Pill Filters */}
-            <div
-              role="group"
-              aria-label="Filter programmes by category"
-              className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2"
-            >
-              {categories.map((category) => {
-                const isActive = selectedCategory === category;
-                return (
+              {/* ─── Programmes grid ─── */}
+              {filteredProgrammes.length === 0 ? (
+                <div className="d-tile mt-6 space-y-5 px-6 py-16 text-center">
+                  <p className="text-base text-[#525252]">No programmes matched your filter or search query.</p>
                   <button
-                    key={category}
                     type="button"
-                    aria-pressed={isActive}
-                    onClick={() => setSelectedCategory(category)}
-                    className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 shrink-0 ${
-                      isActive
-                        ? "bg-[#D6124B] text-white shadow-sm font-semibold"
-                        : "bg-[#F3F4F6] text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB] border border-[#E5E7EB]"
-                    }`}
+                    onClick={() => {
+                      setSelectedCategory("All");
+                      setSearchQuery("");
+                    }}
+                    className="d-btn d-btn-dark"
                   >
-                    {category}
+                    Reset filters
                   </button>
-                );
-              })}
-            </div>
-          </AnimateOnScroll>
-        </section>
-
-        {/* ─── Programmes Grid ─── */}
-        <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
-          {filteredProgrammes.length === 0 ? (
-            <div className="text-center py-16 p-8 rounded-3xl border border-dashed border-[#E5E7EB] space-y-3 bg-[#F9FAFB]">
-              <p className="text-base text-[#6B7280]">No programmes matched your filter or search query.</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory("All");
-                  setSearchQuery("");
-                }}
-                className="px-5 py-2 rounded-full bg-[#D6124B] hover:bg-[#B50F40] text-white text-xs font-semibold transition-colors"
-              >
-                Reset Filters
-              </button>
-            </div>
-          ) : (
-            <AnimateOnScroll animation="fade-up" delay={200} duration={700}>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredProgrammes.map((programme) => (
-                  <div
-                    key={programme.id}
-                    className="bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden flex flex-col group hover:shadow-md hover:border-[#D1D5DB] transition-all duration-300"
-                  >
-                    {/* Image */}
-                    <div className="relative w-full h-44 overflow-hidden bg-[#F3F4F6]">
-                      <Image
-                        src={programme.heroImage}
-                        alt={programme.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      {/* Category badge top-left */}
-                      <div className="absolute top-3 left-3">
-                        <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white text-[#C20F42] border border-[#ED1654]/20 shadow-sm">
-                          {programme.category}
-                        </span>
-                      </div>
-                      {programme.comingSoon && (
-                        <div className="absolute bottom-3 left-3">
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#111111] text-white shadow-sm">
-                            Coming Soon
+                </div>
+              ) : (
+                <ul key={selectedCategory} className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredProgrammes.map((programme, i) => {
+                    const href = programmeHref(programme);
+                    return (
+                      <AnimateOnScroll
+                        as="li"
+                        key={programme.id}
+                        animation="fade-up"
+                        delay={(i % 3) * 100}
+                        className="group relative flex flex-col rounded-[1.75rem] border border-[#ECECEC] bg-white p-2.5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_28px_48px_-28px_rgba(0,0,0,0.3)]"
+                      >
+                        <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[1.25rem] bg-[#F5F5F3]">
+                          <Image
+                            src={programme.heroImage}
+                            alt={programme.title}
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                          />
+                          <span className="d-glass absolute left-3 top-3 rounded-full px-3 py-1.5 text-xs font-semibold text-black">
+                            {programme.category}
+                          </span>
+                          {programme.comingSoon && (
+                            <span className="absolute right-3 top-3 rounded-full bg-black px-3 py-1.5 text-xs font-semibold text-white">
+                              Coming soon
+                            </span>
+                          )}
+                          <span className="d-glass absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-black">
+                            <Users aria-hidden="true" className="h-3.5 w-3.5" />
+                            {programme.targetAge}
                           </span>
                         </div>
-                      )}
-                      {/* Age badge top-right */}
-                      <div className="absolute top-3 right-3">
-                        <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-white text-[#374151] border border-[#E5E7EB] shadow-sm">
-                          {programme.targetAge}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="p-5 flex flex-col flex-1 gap-3">
-                      {/* Duration */}
-                      <div className="flex items-center gap-1.5 text-xs text-[#6B7280]">
-                        <Clock className="w-3.5 h-3.5 text-[#C20F42] shrink-0" />
-                        <span>{programme.duration}</span>
-                      </div>
-
-                      {/* Title */}
-                      <h2 className={`text-base sm:text-lg font-bold text-[#111111] leading-snug transition-colors ${programme.comingSoon ? "" : "group-hover:text-[#C20F42]"}`}>
-                        {programme.title}
-                      </h2>
-
-                      {/* Short description — 2 lines max */}
-                      <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed line-clamp-2 flex-1">
-                        {programme.description}
-                      </p>
-
-                      {/* CTA button */}
-                      {/* Coming-soon programmes have no page yet */}
-                      {!programme.comingSoon && (
-                        <Link
-                          href={programmeHref(programme)}
-                          {...newTabProps(programmeHref(programme))}
-                          className="mt-1 w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#F3F4F6] hover:bg-[#D6124B] text-[#111111] hover:text-white text-xs font-semibold transition-all duration-200"
-                        >
-                          <span>View Programme</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </AnimateOnScroll>
-          )}
+                        <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+                          <h2 className="type-heading text-xl leading-snug">
+                            {programme.comingSoon ? (
+                              programme.title
+                            ) : (
+                              <Link href={href} {...newTabProps(href)} className="after:absolute after:inset-0 after:rounded-[1.75rem]">
+                                {programme.title}
+                              </Link>
+                            )}
+                          </h2>
+                          <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-[#737373]">{programme.description}</p>
+                          <div className="mt-auto flex items-center justify-between gap-4 pt-6">
+                            <span className="inline-flex min-w-0 items-center gap-1.5 text-sm text-[#525252]">
+                              <Clock aria-hidden="true" className="h-4 w-4 shrink-0" />
+                              <span className="line-clamp-1">{programme.duration}</span>
+                            </span>
+                            {!programme.comingSoon && (
+                              <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F5F5F3] transition-colors group-hover:bg-[#ED1654] group-hover:text-white">
+                                <ArrowUpRight className="h-4 w-4" />
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </AnimateOnScroll>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+          </div>
         </section>
       </main>
 

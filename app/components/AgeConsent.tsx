@@ -12,15 +12,15 @@ type Props = {
 /** Required "who is submitting" step; see app/lib/consent.ts. */
 export default function AgeConsent({ idPrefix, value, onChange }: Props) {
   return (
-    <fieldset className="space-y-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3 sm:p-4">
-      <legend className="px-1 text-xs font-semibold text-[#374151]">
+    <fieldset className="space-y-3 rounded-2xl bg-[#F5F5F3] p-4 sm:p-5">
+      <legend className="float-left mb-1 w-full text-[0.8125rem] font-semibold text-[#262626]">
         Who is submitting this form? <span aria-hidden="true" className="text-[#C20F42]">*</span>
       </legend>
       {(Object.keys(CONSENT_OPTIONS) as ConsentRole[]).map((role) => (
         <label
           key={role}
           htmlFor={`${idPrefix}-consent-${role}`}
-          className="flex items-start gap-2.5 text-xs leading-relaxed text-[#374151] cursor-pointer"
+          className="flex cursor-pointer items-start gap-3 rounded-xl bg-white px-3.5 py-3 text-sm leading-relaxed text-[#404040] ring-1 ring-transparent transition has-[:checked]:ring-black"
         >
           <input
             id={`${idPrefix}-consent-${role}`}
@@ -35,9 +35,9 @@ export default function AgeConsent({ idPrefix, value, onChange }: Props) {
           <span>{CONSENT_OPTIONS[role]}</span>
         </label>
       ))}
-      <p className="text-[11px] leading-relaxed text-[#6B7280]">
+      <p className="clear-both pt-1 text-xs leading-relaxed text-[#737373]">
         If you are under 18, please ask a parent or guardian to complete this form. Read our{" "}
-        <Link href="/privacy-policy" className="text-[#C20F42] font-medium hover:underline">
+        <Link href="/privacy-policy" className="d-link font-medium text-black">
           Privacy Policy
         </Link>
         .

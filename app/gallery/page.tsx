@@ -4,6 +4,7 @@ import { BreadcrumbJsonLd } from "@/app/components/JsonLd";
 import { createPageMetadata } from "@/app/lib/seo";
 import { GALLERY_ITEMS } from "@/app/data/gallery";
 import GalleryGrid from "./GalleryGrid";
+import PageHeader from "@/app/components/PageHeader";
 
 export const metadata = createPageMetadata(
   "Our Gallery — Moments from Derivion Programmes",
@@ -20,20 +21,23 @@ export default function GalleryPage() {
           { name: "Our Gallery", pathname: "/gallery" },
         ]}
       />
-      <Navbar />
-      <main id="main-content" className="px-4 sm:px-8 pt-14 sm:pt-20 pb-20 sm:pb-28">
-        <header className="max-w-3xl mx-auto text-center mb-10 sm:mb-16">
-          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-[#000000]">
-            Our Gallery
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#737373]">
-            Moments from our classrooms, workshops and events.
-          </p>
-        </header>
-
-        <GalleryGrid items={GALLERY_ITEMS} />
-      </main>
-      <Footer />
+      <div className="flex min-h-screen flex-col bg-[#F1F1EF] text-black">
+        <Navbar />
+        <main id="main-content" className="flex-1 pb-6 sm:pb-8">
+          <PageHeader
+            crumbs={[{ name: "Home", href: "/" }, { name: "Our Gallery" }]}
+            label="Inside Derivion"
+            title="Our gallery"
+            description="Moments from our classrooms, workshops and events."
+          />
+          <div className="d-container">
+            <div className="d-panel px-3 py-6 sm:px-6 sm:py-8">
+              <GalleryGrid items={GALLERY_ITEMS} />
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
     </>
   );
 }

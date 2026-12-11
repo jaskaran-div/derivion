@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, Suspense } from "react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   Mail,
@@ -10,16 +9,14 @@ import {
   Clock,
   Send,
   CheckCircle2,
-  Building,
-  ArrowRight,
-  ChevronRight,
+  ArrowUpRight,
   ShieldCheck,
-  MessageSquare,
 } from "lucide-react";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import AnimateOnScroll from "@/app/components/AnimateOnScroll";
 import AgeConsent from "@/app/components/AgeConsent";
+import PageHeader, { Panel } from "@/app/components/PageHeader";
 import type { ConsentRole } from "@/app/lib/consent";
 import { trackEvent } from "@/app/lib/analytics";
 import { PROGRAMMES } from "@/app/data/programmes";
@@ -84,59 +81,51 @@ function ContactFormInner() {
   };
 
   return (
-    <div className="bg-white text-[#111111] p-5 sm:p-10 rounded-3xl border border-[#E6E6E6] shadow-xl space-y-6">
-      <div className="space-y-1">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#C20F42]">
-          Admissions &amp; Inquiries
-        </span>
-        <h2
-          className="text-2xl sm:text-3xl font-medium tracking-tight text-[#111111]"
-          style={{ fontFamily: "var(--font-serif)" }}
-        >
-          Book a Programme{" "}
-          <span className="italic font-normal text-[#C20F42]">Orientation</span>
+    <div className="d-panel h-full px-4 py-8 sm:px-8 sm:py-10">
+      <div>
+        <span className="d-label">Admissions &amp; inquiries</span>
+        <h2 className="type-display mt-4 text-[1.875rem] sm:text-[2.5rem]">
+          Book a programme <span className="text-[#A3A3A3]">orientation</span>
         </h2>
-        <p className="text-xs sm:text-sm text-[#525252]">
+        <p className="mt-3 text-[0.9375rem] leading-relaxed text-[#525252]">
           Connect with a Derivion curriculum advisor to discuss learning outcomes, cohorts, and schedules.
         </p>
       </div>
 
       {isSubmitted ? (
-        <div className="p-8 rounded-2xl bg-[#F7F7F5] border border-[#ED1654]/20 text-center space-y-4 animate-in fade-in zoom-in-95 duration-300">
-          <div className="w-14 h-14 rounded-full bg-[#10B981]/10 text-[#059669] flex items-center justify-center mx-auto">
-            <CheckCircle2 className="w-8 h-8" />
+        <div className="d-tile mt-8 space-y-5 p-8 text-center animate-in fade-in zoom-in-95 duration-300">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#A8FF24] text-black">
+            <CheckCircle2 className="h-7 w-7" />
           </div>
-          <div className="space-y-1">
-            <h4 className="text-xl font-bold text-[#111111]">Inquiry Received!</h4>
-            <p className="text-xs sm:text-sm text-[#4B5563] max-w-sm mx-auto leading-relaxed">
-              Thank you, <span className="text-[#111111] font-semibold">{formData.fullName}</span>. A Derivion advisor will reach out to you via email and phone within 24 hours.
+          <div className="space-y-2">
+            <h3 className="type-heading text-2xl">Inquiry received!</h3>
+            <p className="mx-auto max-w-sm text-sm leading-relaxed text-[#525252]">
+              Thank you, <span className="font-semibold text-black">{formData.fullName}</span>. A Derivion advisor will reach out to you via email and phone within 24 hours.
             </p>
           </div>
-          <div className="pt-2">
-            <button
-              onClick={() => setIsSubmitted(false)}
-              className="px-6 py-2.5 rounded-full bg-[#D6124B] text-white text-xs font-semibold hover:bg-[#B50F40] transition-colors"
-            >
-              Submit Another Inquiry
-            </button>
-          </div>
+          <button
+            onClick={() => setIsSubmitted(false)}
+            className="d-btn d-btn-dark"
+          >
+            Submit another inquiry
+          </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
           {submitError ? (
             <div
               id="contact-submit-error"
               role="alert"
-              className="rounded-xl border border-[#ED1654]/40 bg-[#D6124B]/10 px-4 py-3 text-xs text-[#C20F42]"
+              className="rounded-2xl border border-[#ED1654]/30 bg-[#ED1654]/[0.06] px-4 py-3 text-sm text-[#C20F42]"
             >
               {submitError}
             </div>
           ) : null}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {/* Full Name */}
-            <div className="space-y-1.5">
-              <label htmlFor="contact-full-name" className="text-xs font-semibold text-[#374151]">
-                Full Name <span aria-hidden="true" className="text-[#C20F42]">*</span>
+            <div>
+              <label htmlFor="contact-full-name" className="d-field-label">
+                Full name <span aria-hidden="true" className="text-[#C20F42]">*</span>
               </label>
               <input
                 id="contact-full-name"
@@ -150,14 +139,14 @@ function ContactFormInner() {
                   setFormData({ ...formData, fullName: e.target.value })
                 }
                 placeholder="e.g. Aryan Sharma"
-                className="w-full px-4 py-3 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-base sm:text-sm text-[#111111] placeholder-[#6B7280] focus:outline-none focus:border-[#ED1654] transition-colors"
+                className="d-field"
               />
             </div>
 
             {/* Email Address */}
-            <div className="space-y-1.5">
-              <label htmlFor="contact-email" className="text-xs font-semibold text-[#374151]">
-                Email Address <span aria-hidden="true" className="text-[#C20F42]">*</span>
+            <div>
+              <label htmlFor="contact-email" className="d-field-label">
+                Email address <span aria-hidden="true" className="text-[#C20F42]">*</span>
               </label>
               <input
                 id="contact-email"
@@ -171,16 +160,16 @@ function ContactFormInner() {
                   setFormData({ ...formData, email: e.target.value })
                 }
                 placeholder="aryan@example.com"
-                className="w-full px-4 py-3 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-base sm:text-sm text-[#111111] placeholder-[#6B7280] focus:outline-none focus:border-[#ED1654] transition-colors"
+                className="d-field"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {/* Phone Number */}
-            <div className="space-y-1.5">
-              <label htmlFor="contact-phone" className="text-xs font-semibold text-[#374151]">
-                Phone Number <span aria-hidden="true" className="text-[#C20F42]">*</span>
+            <div>
+              <label htmlFor="contact-phone" className="d-field-label">
+                Phone number <span aria-hidden="true" className="text-[#C20F42]">*</span>
               </label>
               <input
                 id="contact-phone"
@@ -194,14 +183,14 @@ function ContactFormInner() {
                   setFormData({ ...formData, phone: e.target.value })
                 }
                 placeholder="+91 98765 43210"
-                className="w-full px-4 py-3 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-base sm:text-sm text-[#111111] placeholder-[#6B7280] focus:outline-none focus:border-[#ED1654] transition-colors"
+                className="d-field"
               />
             </div>
 
             {/* Programme of Interest */}
-            <div className="space-y-1.5">
-              <label htmlFor="contact-programme" className="text-xs font-semibold text-[#374151]">
-                Programme of Interest <span aria-hidden="true" className="text-[#C20F42]">*</span>
+            <div>
+              <label htmlFor="contact-programme" className="d-field-label">
+                Programme of interest <span aria-hidden="true" className="text-[#C20F42]">*</span>
               </label>
               <select
                 id="contact-programme"
@@ -211,12 +200,12 @@ function ContactFormInner() {
                 onChange={(e) =>
                   setFormData({ ...formData, programme: e.target.value })
                 }
-                className="w-full px-4 py-3 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-base sm:text-sm text-[#111111] focus:outline-none focus:border-[#ED1654] transition-colors"
+                className="d-field"
               >
                 {PROGRAMME_CATEGORIES.map((category) => (
                   <optgroup key={category} label={category}>
                     {PROGRAMMES.filter((prog) => prog.category === category).map((prog) => (
-                      <option key={prog.slug} value={prog.slug} className="bg-white text-[#111111]">
+                      <option key={prog.slug} value={prog.slug} className="bg-white text-black">
                         {prog.title} ({prog.targetAge})
                       </option>
                     ))}
@@ -226,11 +215,11 @@ function ContactFormInner() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {/* Current Background */}
-            <div className="space-y-1.5">
-              <label htmlFor="contact-background" className="text-xs font-semibold text-[#374151]">
-                Applicant / Inquirer Background
+            <div>
+              <label htmlFor="contact-background" className="d-field-label">
+                Applicant / inquirer background
               </label>
               <select
                 id="contact-background"
@@ -239,7 +228,7 @@ function ContactFormInner() {
                 onChange={(e) =>
                   setFormData({ ...formData, background: e.target.value })
                 }
-                className="w-full px-4 py-3 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-base sm:text-sm text-[#111111] focus:outline-none focus:border-[#ED1654] transition-colors"
+                className="d-field"
               >
                 <option value="Parent of Learner (Ages 9–11)">Parent of Learner (Ages 9–11)</option>
                 <option value="Parent of Learner (Ages 11–14)">Parent of Learner (Ages 11–14)</option>
@@ -252,9 +241,9 @@ function ContactFormInner() {
             </div>
 
             {/* Preferred Consultation Mode */}
-            <div className="space-y-1.5">
-              <label htmlFor="contact-consultation-mode" className="text-xs font-semibold text-[#374151]">
-                Preferred Orientation Mode
+            <div>
+              <label htmlFor="contact-consultation-mode" className="d-field-label">
+                Preferred orientation mode
               </label>
               <select
                 id="contact-consultation-mode"
@@ -263,7 +252,7 @@ function ContactFormInner() {
                 onChange={(e) =>
                   setFormData({ ...formData, counselingMode: e.target.value })
                 }
-                className="w-full px-4 py-3 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-base sm:text-sm text-[#111111] focus:outline-none focus:border-[#ED1654] transition-colors"
+                className="d-field"
               >
                 <option value="1-on-1 Virtual Consultation">1-on-1 Virtual Consultation</option>
                 <option value="Direct Telephone Discussion">Direct Telephone Discussion</option>
@@ -273,20 +262,20 @@ function ContactFormInner() {
           </div>
 
           {/* Message / Questions */}
-          <div className="space-y-1.5">
-            <label htmlFor="contact-message" className="text-xs font-semibold text-[#374151]">
-              Questions or Specific Interests (Optional)
+          <div>
+            <label htmlFor="contact-message" className="d-field-label">
+              Questions or specific interests (optional)
             </label>
             <textarea
               id="contact-message"
               name="message"
-              rows={3}
+              rows={4}
               value={formData.message}
               onChange={(e) =>
                 setFormData({ ...formData, message: e.target.value })
               }
               placeholder="Tell us about your learning goals, cohort preferences, or specific inquiries..."
-              className="w-full px-4 py-3 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-base sm:text-sm text-[#111111] placeholder-[#6B7280] focus:outline-none focus:border-[#ED1654] transition-colors resize-none"
+              className="d-field resize-none"
             />
           </div>
 
@@ -300,19 +289,19 @@ function ContactFormInner() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#D6124B] hover:bg-[#B50F40] text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-lg active:scale-98 disabled:opacity-50"
+            className="d-btn d-btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? (
-              <span>Scheduling Consultation...</span>
+              <span>Scheduling consultation...</span>
             ) : (
               <>
-                <span>Submit &amp; Schedule Orientation</span>
-                <Send className="w-4 h-4" />
+                <span>Submit &amp; schedule orientation</span>
+                <Send className="h-4 w-4" />
               </>
             )}
           </button>
 
-          <p className="text-[11px] text-center text-[#6B7280]">
+          <p className="text-center text-xs text-[#737373]">
             We respect your privacy. All consultations are completely confidential.
           </p>
         </form>
@@ -358,181 +347,138 @@ export default function ContactPageClient() {
     },
   ];
 
+  const desks = [
+    {
+      label: "School partnerships",
+      title: "Youth cohorts & schools",
+      text: "Connect with our academic team to introduce Sprout (9–11) or Bloom (11–14) literacy programmes to your student community.",
+    },
+    {
+      label: "Corporate & group",
+      title: "Harvest adult workshops",
+      text: "Organise dedicated Harvest Literacy masterclasses for employees, alumni groups, or professional associations.",
+    },
+    {
+      label: "General correspondence",
+      title: "Institutional desk",
+      text: "For research queries, curriculum documentation, and official administrative communication with Derivion.",
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-white text-[#000000] flex flex-col">
+    <div className="flex min-h-screen flex-col bg-[#F1F1EF] text-black">
       <Navbar />
 
-      {/* ─── Breadcrumbs ─── */}
-      <div className="w-full bg-[#D9D9D9]/20 border-b border-[#D9D9D9]/60 py-3 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-[#595959]">
-          <Link href="/" className="hover:text-[#000000] transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#737373]/60" />
-          <span className="text-[#000000] font-medium">Contact Us</span>
-        </div>
-      </div>
+      <main id="main-content" className="flex-1 pb-6 sm:pb-8">
+        <PageHeader
+          crumbs={[{ name: "Home", href: "/" }, { name: "Contact Us" }]}
+          label="Get in touch"
+          title="Connect with the"
+          muted="Derivion team"
+          description="Have questions about our curriculum, cohort timings, or institutional batches? Connect directly with our admissions advisors."
+        />
 
-      <main id="main-content" className="flex-1">
-        {/* ─── Hero Section ─── */}
-        <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            
-            {/* Left Column: Direct Info & Location */}
-            <AnimateOnScroll animation="fade-right" duration={700} className="lg:col-span-6 space-y-8">
-              <div className="space-y-4">
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                  Get In Touch
-                </span>
-                <h1
-                  className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.1] text-[#000000]"
-                  style={{ fontFamily: "var(--font-serif)" }}
-                >
-                  Connect with the{" "}
-                  <span className="italic font-normal text-[#C20F42]">
-                    Derivion Team
-                  </span>
-                </h1>
-                <p className="text-sm sm:text-base md:text-lg text-[#737373] leading-relaxed">
-                  Have questions about our curriculum, cohort timings, or institutional batches? Connect directly with our admissions advisors.
-                </p>
-              </div>
-
-              {/* Contact Information Cards Grid */}
-              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <section className="w-full text-black">
+          <div className="d-container grid gap-4 lg:grid-cols-12">
+            {/* Left column: direct info */}
+            <div className="flex flex-col gap-4 lg:col-span-5">
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 {contactCards.map((card, idx) => {
                   const Icon = card.icon;
                   return (
-                    <div
-                      key={idx}
-                      className={`${idx === 0 || idx === contactCards.length - 1 ? "col-span-2 sm:col-span-1 " : ""}min-w-0 p-4 sm:p-5 rounded-2xl border border-[#D9D9D9] bg-[#D9D9D9]/10 hover:border-[#ED1654] transition-all duration-200 space-y-2.5 flex flex-col justify-between`}
+                    <AnimateOnScroll
+                      as="li"
+                      key={card.title}
+                      animation="fade-up"
+                      delay={idx * 100}
+                      className="flex min-w-0 flex-col rounded-[1.75rem] bg-white p-5 sm:p-6"
                     >
-                      <div className="space-y-2">
-                        <div className="w-9 h-9 rounded-full bg-[#D6124B]/10 text-[#C20F42] flex items-center justify-center">
-                          <Icon className="w-4 h-4 text-[#C20F42]" />
-                        </div>
-                        <div>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#737373] block">
-                            {card.title}
-                          </span>
-                          <p className="text-xs sm:text-sm font-bold text-[#000000]">
-                            {card.subtitle}
-                          </p>
-                        </div>
-                        <p className="text-xs text-[#737373] leading-relaxed break-words">
-                          {card.detail}
-                        </p>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F5F5F3] text-black">
+                          <Icon aria-hidden="true" className="h-[1.125rem] w-[1.125rem]" />
+                        </span>
+                        <span className="text-xs font-medium text-[#737373]">{card.title}</span>
                       </div>
-
-                      <div className="pt-2 border-t border-[#D9D9D9]/50">
+                      <p className="mt-6 text-sm font-semibold">{card.subtitle}</p>
+                      <p className="mt-1.5 break-words text-sm leading-relaxed text-[#525252]">{card.detail}</p>
+                      <div className="mt-auto pt-5">
                         {card.actionHref ? (
                           <a
                             href={card.actionHref}
-                            className="inline-flex items-center gap-1.5 py-1.5 sm:py-0 text-xs font-semibold text-[#C20F42] hover:text-[#B50F40] transition-colors"
+                            className="group inline-flex items-center gap-2 text-sm font-semibold"
                           >
-                            <span>{card.actionText}</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
+                            <span className="d-link">{card.actionText}</span>
+                            <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                           </a>
                         ) : (
-                          <span className="text-xs font-semibold text-[#525252]">
+                          <span className="inline-flex rounded-full bg-[#F5F5F3] px-3 py-1 text-xs font-medium text-[#525252]">
                             {card.actionText}
                           </span>
                         )}
                       </div>
-                    </div>
+                    </AnimateOnScroll>
                   );
                 })}
-              </div>
+              </ul>
 
-              {/* Curriculum Orientation Box */}
-              <div className="hidden sm:block p-6 rounded-3xl bg-[#F7F7F5] text-[#111111] border border-[#E6E6E6] space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#C20F42] uppercase tracking-wider">
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Curriculum Orientation</span>
-                </div>
-                <h2
-                  className="text-lg sm:text-xl font-medium text-[#111111]"
-                  style={{ fontFamily: "var(--font-serif)" }}
-                >
-                  Personalised Guidance for Learners &amp; Parents
+              {/* Curriculum orientation box */}
+              <AnimateOnScroll animation="fade-up" className="relative overflow-hidden rounded-[1.75rem] bg-black p-6 text-white sm:p-8">
+                <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#ED1654]/30 blur-3xl" />
+                <p className="relative inline-flex items-center gap-2 text-sm font-semibold text-[#A8FF24]">
+                  <ShieldCheck aria-hidden="true" className="h-4 w-4" />
+                  Curriculum orientation
+                </p>
+                <h2 className="type-heading relative mt-4 text-2xl">
+                  Personalised guidance for learners &amp; parents
                 </h2>
-                <p className="text-xs text-[#525252] font-light leading-relaxed">
+                <p className="relative mt-3 text-sm leading-relaxed text-white/75">
                   Prospective learners and parents are encouraged to connect with our admissions desk to review course modules, workbook exercises, and interactive simulation schedules.
                 </p>
-              </div>
-            </AnimateOnScroll>
+              </AnimateOnScroll>
+            </div>
 
-            {/* Right Column: Interactive Form */}
-            <AnimateOnScroll animation="fade-left" delay={150} duration={700} className="lg:col-span-6">
+            {/* Right column: form */}
+            <AnimateOnScroll animation="fade-up" delay={150} className="order-first lg:order-none lg:col-span-7">
               <Suspense
                 fallback={
-                  <div className="p-10 rounded-3xl bg-white text-[#111111] text-center border border-[#E6E6E6]">
-                    Loading Form...
+                  <div className="d-panel p-10 text-center text-[#525252]">
+                    Loading form...
                   </div>
                 }
               >
                 <ContactFormInner />
               </Suspense>
             </AnimateOnScroll>
-
           </div>
         </section>
 
-        {/* ─── Institutional Alliances & Group Inquiries ─── */}
-        <section className="w-full bg-[#F7F7F5] text-[#111111] py-14 px-4 sm:px-8 border-t border-[#D9D9D9]">
-          <AnimateOnScroll animation="fade-up" duration={700} className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-white border border-[#E6E6E6] space-y-2 shadow-sm">
-              <span className="text-xs font-bold text-[#C20F42] uppercase tracking-widest">
-                School Partnerships
-              </span>
-              <h2 className="text-lg font-bold text-[#111111]">Youth Cohorts &amp; Schools</h2>
-              <p className="text-xs text-[#525252] leading-relaxed">
-                Connect with our academic team to introduce Sprout (9–11) or Bloom (11–14) literacy programmes to your student community.
-              </p>
-              <a
-                href="mailto:admissions@derivion.in"
-                className="inline-flex items-center gap-1.5 text-xs text-[#C20F42] font-medium pt-2"
-              >
-                <span>admissions@derivion.in</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white border border-[#E6E6E6] space-y-2 shadow-sm">
-              <span className="text-xs font-bold text-[#C20F42] uppercase tracking-widest">
-                Corporate &amp; Group
-              </span>
-              <h2 className="text-lg font-bold text-[#111111]">Harvest Adult Workshops</h2>
-              <p className="text-xs text-[#525252] leading-relaxed">
-                Organise dedicated Harvest Literacy masterclasses for employees, alumni groups, or professional associations.
-              </p>
-              <a
-                href="mailto:admissions@derivion.in"
-                className="inline-flex items-center gap-1.5 text-xs text-[#C20F42] font-medium pt-2"
-              >
-                <span>admissions@derivion.in</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white border border-[#E6E6E6] space-y-2 shadow-sm">
-              <span className="text-xs font-bold text-[#C20F42] uppercase tracking-widest">
-                General Correspondence
-              </span>
-              <h2 className="text-lg font-bold text-[#111111]">Institutional Desk</h2>
-              <p className="text-xs text-[#525252] leading-relaxed">
-                For research queries, curriculum documentation, and official administrative communication with Derivion.
-              </p>
-              <a
-                href="mailto:admissions@derivion.in"
-                className="inline-flex items-center gap-1.5 text-xs text-[#C20F42] font-medium pt-2"
-              >
-                <span>admissions@derivion.in</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
+        {/* ─── Institutional alliances & group inquiries ─── */}
+        <Panel className="mt-2 sm:mt-3" labelledBy="desks-heading">
+          <AnimateOnScroll animation="fade-up">
+            <span className="d-label">Group &amp; institutional inquiries</span>
+            <h2 id="desks-heading" className="type-display mt-4 text-[2rem] sm:text-5xl">
+              Bring Derivion <span className="text-[#A3A3A3]">to your community</span>
+            </h2>
           </AnimateOnScroll>
-        </section>
+          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+            {desks.map((desk, i) => (
+              <AnimateOnScroll as="li" key={desk.title} animation="fade-up" delay={i * 100} className="d-tile flex flex-col p-6 sm:p-7">
+                <span className="text-xs font-semibold text-[#C20F42]">{desk.label}</span>
+                <h3 className="type-heading mt-3 text-xl">{desk.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#525252]">{desk.text}</p>
+                <a
+                  href="mailto:admissions@derivion.in"
+                  className="group mt-auto inline-flex items-center gap-3 pt-6 text-sm font-semibold"
+                >
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black text-white transition-colors group-hover:bg-[#ED1654]">
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  </span>
+                  admissions@derivion.in
+                </a>
+              </AnimateOnScroll>
+            ))}
+          </ul>
+        </Panel>
       </main>
 
       <Footer />

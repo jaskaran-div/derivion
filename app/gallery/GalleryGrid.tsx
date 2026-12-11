@@ -26,29 +26,29 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
 
   if (items.length === 0) {
     return (
-      <p className="text-center text-[#737373]">Photos and videos are coming soon.</p>
+      <p className="py-16 text-center text-[#737373]">Photos and videos are coming soon.</p>
     );
   }
 
   return (
-    <div className="max-w-6xl mx-auto">
+    <div>
       {hasBothTypes && (
         <div
           role="group"
           aria-label="Filter gallery"
-          className="flex justify-center mb-8 sm:mb-10"
+          className="mb-6 flex sm:mb-8"
         >
-          <div className="inline-flex items-center gap-1 bg-[#D9D9D9]/30 p-1.5 rounded-full border border-[#D9D9D9]/70">
+          <div className="inline-flex items-center gap-1 rounded-full bg-[#F5F5F3] p-1.5">
             {FILTERS.map(({ value, label }) => (
               <button
                 key={value}
                 type="button"
                 aria-pressed={filter === value}
                 onClick={() => setFilter(value)}
-                className={`px-5 py-2 text-xs sm:text-sm font-medium rounded-full transition-all duration-200 ${
+                className={`h-10 rounded-full px-5 text-sm font-medium transition-colors ${
                   filter === value
-                    ? "bg-[#D6124B] text-white shadow-md"
-                    : "text-[#737373] hover:text-[#000000] hover:bg-[#D9D9D9]/50"
+                    ? "bg-black text-white"
+                    : "text-[#525252] hover:bg-white hover:text-black"
                 }`}
               >
                 {label}
@@ -59,14 +59,14 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
       )}
 
       {/* Masonry layout: CSS columns keep each item's natural aspect ratio. */}
-      <ul className="columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-5">
+      <ul className="columns-1 gap-3 sm:columns-2 sm:gap-4 lg:columns-3">
         {visible.map((item, index) => (
-          <li key={item.src} className="break-inside-avoid mb-4 sm:mb-5">
+          <li key={item.src} className="mb-3 break-inside-avoid sm:mb-4">
             <button
               type="button"
               onClick={() => setOpenIndex(index)}
               aria-label={`Open ${item.type === "video" ? "video" : "photo"}: ${item.alt}`}
-              className="group relative block w-full overflow-hidden rounded-2xl bg-[#D9D9D9]/40 shadow-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#D6124B]/50"
+              className="group relative block w-full overflow-hidden rounded-[1.5rem] bg-[#F5F5F3] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#D6124B]/50"
             >
               {item.type === "image" ? (
                 <Image
@@ -82,7 +82,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
               )}
 
               {item.type === "video" && (
-                <span className="absolute top-3 right-3 flex items-center justify-center w-9 h-9 rounded-full bg-black/55 text-white backdrop-blur-sm">
+                <span className="d-glass absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-black">
                   <Play className="w-4 h-4 fill-current" aria-hidden="true" />
                 </span>
               )}

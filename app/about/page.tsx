@@ -1,31 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ShieldCheck,
-  Zap,
-  Target,
-  Users,
-  Building,
-  Quote,
-  Sparkles,
-  ChevronRight,
-  TrendingUp,
-  CheckCircle2,
-  BookOpen,
-} from "lucide-react";
+import { ArrowUpRight, Check, Quote, X } from "lucide-react";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import AnimateOnScroll from "@/app/components/AnimateOnScroll";
+import PageHeader, { Panel, SectionHeading } from "@/app/components/PageHeader";
 import { BreadcrumbJsonLd } from "@/app/components/JsonLd";
 import { createPageMetadata } from "@/app/lib/seo";
+import { CORE_PROGRAMME_COUNT, PROGRAMMES } from "@/app/data/programmes";
 
 export const metadata = createPageMetadata(
   "About Us — Financial Literacy & Trading Education",
   "Learn how Derivion teaches financial literacy, digital payment safety, AI and deepfake awareness, financial markets and risk management to children, teenagers and adults.",
   "/about",
 );
-import { CORE_PROGRAMME_COUNT, PROGRAMMES } from "@/app/data/programmes";
 
 export default function AboutUsPage() {
   const programmeCount = CORE_PROGRAMME_COUNT;
@@ -35,32 +23,28 @@ export default function AboutUsPage() {
 
   const pillars = [
     {
-      title: "PRACTITIONER-CRAFTED CURRICULA",
-      subtitle: "Grounded in Real Realities",
+      title: "Practitioner-crafted curricula",
+      subtitle: "Grounded in real realities",
       description:
         "Every curriculum at Derivion is designed around actual market mechanics, payment infrastructure shifts, and contemporary risk vectors rather than abstract, decades-old theory.",
-      image: "/Home/hero-section.jpg",
     },
     {
-      title: "DEVELOPMENTAL CALIBRATION",
-      subtitle: "Aligned to Life Stages",
+      title: "Developmental calibration",
+      subtitle: "Aligned to life stages",
       description:
         "We calibrate cognitive complexity to learner maturity: concrete, visible money concepts for young children; independent wallet hygiene for teenagers; and capital defense and legal recourse for adults.",
-      image: "/Home/sprout.png",
     },
     {
-      title: "REFLEX-FIRST PEDAGOGY",
-      subtitle: "Automated Defensive Habits",
+      title: "Reflex-first pedagogy",
+      subtitle: "Automated defensive habits",
       description:
         "Information alone does not protect capital under emotional pressure. Derivion conditions automated reflexes—Stop & Ask, Verify Before You Act, and Statutory Recourse—that deploy instinctively.",
-      image: "/Home/bloom.png",
     },
     {
-      title: "RECONSTRUCTED CASE STUDIES",
-      subtitle: "Empirical Risk Autopsies",
+      title: "Reconstructed case studies",
+      subtitle: "Empirical risk autopsies",
       description:
         "By dissecting real market failures, rogue trading collapses, dark patterns, and synthetic voice scams, learners understand the mechanics of deception before experiencing risk firsthand.",
-      image: "/Home/harvest.png",
     },
   ];
 
@@ -100,8 +84,31 @@ export default function AboutUsPage() {
     { name: "Prof. KK Dash", role: "Academia-Industry-Administration Engagement", image: "/isft/kkdash.jpg" },
   ];
 
+  const conventional = [
+    "Focuses on theoretical formulas while ignoring modern screen-based spending.",
+    "Overlooks AI-generated deepfakes, synthetic voice clones, and algorithmic scams.",
+    "Treats financial literacy in isolation from cybersecurity and legal rights.",
+    "Relies on passive memorisation with zero instinctive habit reinforcement.",
+  ];
+
+  const framework = [
+    "Tackles UPI AutoPay, dark patterns, and Buy Now Pay Later mechanics directly.",
+    "Teaches multi-channel verification against synthetic voice, video, and social lures.",
+    "Integrates financial prudence with cybersecurity hygiene and statutory legal recourse.",
+    "Conditions automatic behavioural reflexes: Stop & Ask, Verify, and Recourse.",
+  ];
+
+  const highlights = [
+    { label: "Structured programmes", value: `${programmeCount} Programmes` },
+    { label: "Key literacies", value: "5 Core Pillars" },
+    { label: "Programme categories", value: String(programmeCategoryCount) },
+    { label: "Target age spectrum", value: "9 to 18+ Years" },
+  ];
+
+  const [founder, ...panel] = leaders;
+
   return (
-    <div className="min-h-screen bg-white text-[#000000] flex flex-col">
+    <div className="flex min-h-screen flex-col bg-[#F1F1EF] text-black">
       <BreadcrumbJsonLd
         items={[
           { name: "Home", pathname: "/" },
@@ -110,434 +117,286 @@ export default function AboutUsPage() {
       />
       <Navbar />
 
-      {/* ─── Breadcrumbs ─── */}
-      <div className="w-full bg-[#D9D9D9]/20 border-b border-[#D9D9D9]/60 py-3 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-[#595959]">
-          <Link href="/" className="hover:text-[#000000] transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#737373]/60" />
-          <span className="text-[#000000] font-medium">About Us</span>
-        </div>
-      </div>
-
-      <main id="main-content" className="flex-1">
-        {/* ─── Hero Section ─── */}
-        <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            <AnimateOnScroll animation="fade-right" duration={700} className="lg:col-span-7 space-y-4">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                About Derivion
-              </span>
-
-              <h1
-                className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.1] text-[#000000]"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Empowering Minds for Modern{" "}
-                <span className="italic font-normal text-[#C20F42]">
-                  Markets &amp; Digital Systems
-                </span>
-              </h1>
-
-              <p className="text-sm sm:text-base md:text-lg text-[#737373] font-normal leading-relaxed max-w-2xl">
-                Derivion is an educational institution dedicated to building practical capability across financial literacy, digital payment systems, AI awareness, and risk management. We believe that true financial resilience is rooted in instincts developed before vulnerability arrives.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link
-                  href="/programs"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D6124B] hover:bg-[#B50F40] text-white text-xs sm:text-sm font-semibold transition-all active:scale-95 shadow-sm"
-                >
-                  <span>Explore Our Programmes</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#ED1654] hover:bg-[#D6124B] hover:text-white text-[#C20F42] text-xs sm:text-sm font-semibold transition-all active:scale-95"
-                >
-                  <span>Get in Touch</span>
-                </Link>
-              </div>
-            </AnimateOnScroll>
-
-            {/* Overlapping Stats Card */}
-            <AnimateOnScroll animation="fade-left" delay={150} duration={700} className="lg:col-span-5 flex items-center justify-center lg:justify-end -space-x-3 sm:-space-x-4 py-4">
-              <div className="w-[7.25rem] h-[7.25rem] sm:w-44 sm:h-44 rounded-full border border-[#D9D9D9] bg-white shadow-md flex flex-col items-center justify-center text-center p-3 hover:scale-105 transition-transform">
-                <span className="text-2xl sm:text-4xl font-bold text-[#C20F42]">{programmeCount}</span>
-                <span className="text-[10px] sm:text-xs text-[#737373] mt-1 font-medium max-w-[90px]">
-                  Core Programmes
-                </span>
-              </div>
-              <div className="w-[7.25rem] h-[7.25rem] sm:w-44 sm:h-44 rounded-full border border-[#D9D9D9] bg-[#F5F5F5] text-[#111111] shadow-xl flex flex-col items-center justify-center text-center p-3 hover:scale-105 transition-transform z-10">
-                <span className="text-2xl sm:text-4xl font-bold text-[#C20F42]">5</span>
-                <span className="text-[10px] sm:text-xs text-[#525252] mt-1 font-medium max-w-[90px]">
-                  Key Literacies
-                </span>
-              </div>
-              <div className="w-[6.5rem] h-[6.5rem] sm:w-36 sm:h-36 rounded-full border border-[#D9D9D9] bg-white shadow-sm flex flex-col items-center justify-center text-center p-3 hover:scale-105 transition-transform">
-                <span className="text-xl sm:text-3xl font-bold text-[#000000]">100%</span>
-                <span className="text-[10px] sm:text-xs text-[#737373] mt-1 font-medium max-w-[80px]">
-                  Practitioner Focus
-                </span>
-              </div>
-            </AnimateOnScroll>
-
+      <main id="main-content" className="flex-1 pb-6 sm:pb-8">
+        <PageHeader
+          crumbs={[{ name: "Home", href: "/" }, { name: "About Us" }]}
+          label="About Derivion"
+          title="Empowering minds for modern"
+          muted="markets & digital systems"
+          description="Derivion is an educational institution dedicated to building practical capability across financial literacy, digital payment systems, AI awareness, and risk management. We believe that true financial resilience is rooted in instincts developed before vulnerability arrives."
+        >
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link href="/programs" className="d-btn d-btn-primary">Explore our programmes</Link>
+            <Link href="/contact" className="d-btn d-btn-outline">Get in touch</Link>
           </div>
-        </section>
+        </PageHeader>
 
-        {/* ─── Hero Cinematic Media Frame ─── */}
-        <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        {/* ─── Media banner with floating stats ─── */}
+        <div className="d-container">
           <AnimateOnScroll animation="fade-up" duration={700}>
-            <div className="relative w-full h-[320px] sm:h-[440px] rounded-3xl overflow-hidden bg-[#F2F2F2] shadow-xl">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-[#E8E8E6] sm:aspect-[16/9] sm:rounded-[2.5rem] lg:aspect-[16/7]">
               <Image
                 src="/Home/about-us-pic.png"
                 alt="Derivion Learning Environment"
                 fill
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover opacity-85"
+                sizes="(max-width: 1440px) 100vw, 1392px"
+                className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-              
-              <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 text-white">
-                <div className="space-y-1 max-w-xl">
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#A8FF24]">
-                    The Derivion Environment
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent" />
+
+              <ul className="d-glass absolute left-4 right-4 top-4 grid grid-cols-3 divide-x divide-black/10 rounded-[1.5rem] p-3 sm:left-auto sm:right-8 sm:top-8 sm:w-[24rem] sm:p-4">
+                {[
+                  { value: String(programmeCount), label: "Core programmes" },
+                  { value: "5", label: "Key literacies" },
+                  { value: "100%", label: "Practitioner focus" },
+                ].map((stat) => (
+                  <li key={stat.label} className="px-2 text-center sm:px-3">
+                    <span className="type-heading tabular block text-2xl sm:text-3xl">{stat.value}</span>
+                    <span className="mt-1 block text-[11px] font-medium leading-tight text-[#525252] sm:text-xs">{stat.label}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="absolute inset-x-4 bottom-4 flex flex-col items-start gap-4 text-white sm:inset-x-8 sm:bottom-8 md:flex-row md:items-end md:justify-between">
+                <div className="max-w-xl">
+                  <span className="inline-flex rounded-full bg-[#A8FF24] px-3 py-1 text-xs font-semibold text-black">
+                    The Derivion environment
                   </span>
-                  <h2
-                    className="text-xl sm:text-2xl font-medium tracking-tight"
-                    style={{ fontFamily: "var(--font-serif)" }}
-                  >
+                  <h2 className="type-heading mt-3 text-xl leading-snug sm:text-[1.75rem]">
                     Designed for active inquiry, real-world case deconstruction, and structured habit formation.
                   </h2>
                 </div>
-                <span className="px-4 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-xs font-mono text-[#D9D9D9]">
-                  HYBRID LEARNING • CASE-BASED
+                <span className="d-glass shrink-0 rounded-full px-4 py-2 text-xs font-semibold text-black">
+                  Hybrid learning • Case-based
                 </span>
               </div>
             </div>
           </AnimateOnScroll>
-        </section>
+        </div>
 
-        {/* ─── The Derivion Thesis: Comparison Table ─── */}
-        <section className="w-full bg-[#F7F7F5] text-[#111111] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-y border-[#D9D9D9]">
-          <AnimateOnScroll animation="fade-up" duration={700} className="max-w-7xl mx-auto space-y-10">
-            <div className="max-w-3xl space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                The Foundational Imperative
-              </span>
-              <h2
-                className="text-3xl sm:text-4xl font-medium tracking-tight text-[#111111]"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Why Conventional Education Leaves Learners{" "}
-                <span className="italic font-normal text-[#C20F42]">Vulnerable</span>
-              </h2>
-              <p className="text-xs sm:text-sm text-[#525252] font-light leading-relaxed">
-                Traditional curricula teach arithmetic and theoretical banking while ignoring the realities of instant digital payments, synthetic screens, and aggressive behavioural manipulation.
-              </p>
-            </div>
+        <div className="mt-4 sm:mt-6">
+          {/* ─── The Derivion Thesis ─── */}
+          <Panel labelledBy="thesis-heading">
+            <AnimateOnScroll animation="fade-up">
+              <SectionHeading
+                id="thesis-heading"
+                label="The foundational imperative"
+                title="Why conventional education leaves learners"
+                muted="vulnerable"
+                description="Traditional curricula teach arithmetic and theoretical banking while ignoring the realities of instant digital payments, synthetic screens, and aggressive behavioural manipulation."
+              />
+            </AnimateOnScroll>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Conventional Education */}
-              <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E6E6E6] space-y-6 shadow-sm">
-                <div className="flex items-center justify-between border-b border-[#E6E6E6] pb-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#111111]">
-                    Conventional Model
-                  </span>
-                  <span className="text-xs text-[#737373]">Theoretical Only</span>
+            <div className="mt-10 grid gap-4 md:grid-cols-2">
+              <AnimateOnScroll animation="fade-up" className="d-tile p-6 sm:p-8">
+                <div className="flex items-center justify-between gap-4 border-b border-black/10 pb-5">
+                  <h3 className="type-heading text-xl">Conventional model</h3>
+                  <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-[#525252]">Theoretical only</span>
                 </div>
-                <ul className="space-y-4 text-xs sm:text-sm text-[#525252]">
-                  <li className="flex items-start gap-3">
-                    <span className="text-red-500 font-bold">✕</span>
-                    <span>Focuses on theoretical formulas while ignoring modern screen-based spending.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-red-500 font-bold">✕</span>
-                    <span>Overlooks AI-generated deepfakes, synthetic voice clones, and algorithmic scams.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-red-500 font-bold">✕</span>
-                    <span>Treats financial literacy in isolation from cybersecurity and legal rights.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-red-500 font-bold">✕</span>
-                    <span>Relies on passive memorisation with zero instinctive habit reinforcement.</span>
-                  </li>
+                <ul className="mt-6 space-y-4">
+                  {conventional.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-[0.9375rem] leading-relaxed text-[#525252]">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[#737373]">
+                        <X aria-hidden="true" className="h-3.5 w-3.5" />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
                 </ul>
-              </div>
+              </AnimateOnScroll>
 
-              {/* The Derivion Edge */}
-              <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#ED1654]/20 shadow-xl space-y-6 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[#D6124B]/5 rounded-full blur-3xl pointer-events-none" />
-                
-                <div className="flex items-center justify-between border-b border-[#E6E6E6] pb-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#C20F42]">
-                    The Derivion Framework
-                  </span>
-                  <span className="text-xs font-bold text-[#111111] bg-[#F3F3F3] px-2 py-0.5 rounded">
-                    Practical Standard
-                  </span>
+              <AnimateOnScroll animation="fade-up" delay={150} className="relative overflow-hidden rounded-[1.5rem] bg-black p-6 text-white sm:p-8">
+                <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[#ED1654]/30 blur-3xl" />
+                <div className="relative flex items-center justify-between gap-4 border-b border-white/15 pb-5">
+                  <h3 className="type-heading text-xl">The Derivion framework</h3>
+                  <span className="rounded-full bg-[#A8FF24] px-3 py-1 text-xs font-semibold text-black">Practical standard</span>
                 </div>
-                <ul className="space-y-4 text-xs sm:text-sm text-[#111111]">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#237A3B] font-bold">✓</span>
-                    <span>Tackles UPI AutoPay, dark patterns, and Buy Now Pay Later mechanics directly.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#237A3B] font-bold">✓</span>
-                    <span>Teaches multi-channel verification against synthetic voice, video, and social lures.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#237A3B] font-bold">✓</span>
-                    <span>Integrates financial prudence with cybersecurity hygiene and statutory legal recourse.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[#237A3B] font-bold">✓</span>
-                    <span>Conditions automatic behavioural reflexes: Stop &amp; Ask, Verify, and Recourse.</span>
-                  </li>
+                <ul className="relative mt-6 space-y-4">
+                  {framework.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-[0.9375rem] leading-relaxed text-white/90">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#A8FF24] text-black">
+                        <Check aria-hidden="true" className="h-3.5 w-3.5" />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
                 </ul>
-              </div>
+              </AnimateOnScroll>
             </div>
-          </AnimateOnScroll>
-        </section>
+          </Panel>
 
-        {/* ─── 4 Core Pillars Bento Grid ─── */}
-        <section id="pillars" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-          <AnimateOnScroll animation="fade-up" duration={700} className="space-y-10">
-            <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                Foundational DNA
-              </span>
-              <h2
-                className="text-3xl sm:text-4xl font-medium tracking-tight text-[#000000]"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Our Four <span className="italic font-normal text-[#C20F42]">Pillars</span>
-              </h2>
-            </div>
+          {/* ─── Four pillars ─── */}
+          <Panel id="pillars" labelledBy="pillars-heading">
+            <AnimateOnScroll animation="fade-up">
+              <SectionHeading id="pillars-heading" label="Foundational DNA" title="Our four" muted="pillars" />
+            </AnimateOnScroll>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {pillars.map((pillar, idx) => (
-                <div
-                  key={idx}
-                  className="p-6 sm:p-8 rounded-3xl border border-[#D9D9D9] bg-[#D9D9D9]/10 hover:border-[#ED1654] hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-4"
+                <AnimateOnScroll
+                  as="li"
+                  key={pillar.title}
+                  animation="fade-up"
+                  delay={idx * 100}
+                  className="group flex flex-col rounded-[1.75rem] border border-[#ECECEC] bg-white p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_28px_48px_-28px_rgba(0,0,0,0.3)]"
                 >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-widest text-[#C20F42]">
-                        0{idx + 1}
-                      </span>
-                      <span className="text-xs font-medium text-[#737373]">
-                        {pillar.subtitle}
-                      </span>
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-[#000000] tracking-tight">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#737373] leading-relaxed font-normal">
-                      {pillar.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#D9D9D9]/60 flex items-center justify-between text-xs text-[#000000] font-semibold">
-                    <span>Derivion Standard</span>
-                    <ShieldCheck className="w-4 h-4 text-[#C20F42]" />
-                  </div>
-                </div>
+                  <span className="type-display tabular text-5xl text-[#D9D9D9] transition-colors group-hover:text-[#ED1654]">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="type-heading mt-8 text-xl">{pillar.title}</h3>
+                  <p className="mt-1 text-sm font-medium text-[#C20F42]">{pillar.subtitle}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-[#737373]">{pillar.description}</p>
+                </AnimateOnScroll>
               ))}
-            </div>
-          </AnimateOnScroll>
-        </section>
+            </ul>
+          </Panel>
 
-        {/* ─── Leadership Panel ─── */}
-        <section id="leadership" className="w-full bg-[#F7F7F5] text-[#111111] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#D9D9D9]">
-          <AnimateOnScroll animation="fade-up" duration={700} className="max-w-7xl mx-auto space-y-10">
-            <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                The People Behind Derivion
-              </span>
-              <h2
-                className="text-3xl sm:text-4xl font-medium tracking-tight text-[#111111]"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Leadership <span className="italic font-normal text-[#C20F42]">Panel</span>
-              </h2>
-              <p className="text-xs sm:text-sm text-[#525252] max-w-lg">
-                Guided by founders, academics and market professionals with real-world experience.
-              </p>
-            </div>
+          {/* ─── Leadership panel ─── */}
+          <Panel id="leadership" labelledBy="leadership-heading">
+            <AnimateOnScroll animation="fade-up">
+              <SectionHeading
+                id="leadership-heading"
+                label="The people behind Derivion"
+                title="Leadership"
+                muted="panel"
+                description="Guided by founders, academics and market professionals with real-world experience."
+              />
+            </AnimateOnScroll>
 
-            {/* Featured founder */}
-            <div className="bg-white border border-[#E6E6E6] rounded-3xl shadow-sm p-6 sm:p-10 flex flex-col sm:flex-row items-center gap-6 sm:gap-10">
-              <div className="relative shrink-0 w-[150px] h-[150px] rounded-full overflow-hidden ring-4 ring-[#C20F42]/15 bg-[#F2F2F2]">
-                <Image src={leaders[0].image} alt={leaders[0].name} fill sizes="150px" quality={100} className="object-cover" />
-              </div>
-              <div className="space-y-3 text-center sm:text-left">
-                <span className="inline-block px-2.5 py-1 bg-[#D6124B] text-white text-xs font-bold rounded">
-                  {leaders[0].role.toUpperCase()}
-                </span>
-                <h3
-                  className="text-2xl sm:text-3xl font-medium tracking-tight"
-                  style={{ fontFamily: "var(--font-serif)" }}
+            <div className="mt-10 grid gap-4 lg:grid-cols-12">
+              <AnimateOnScroll animation="fade-up" className="lg:col-span-5">
+                <figure className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-[#D6124B] p-6 text-white sm:p-8">
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
+                  <div className="relative aspect-square w-full max-w-[16rem] overflow-hidden rounded-[1.5rem] bg-white/20">
+                    <Image src={founder.image} alt={founder.name} fill sizes="256px" quality={100} className="object-cover object-top" />
+                  </div>
+                  <figcaption className="relative mt-auto pt-8">
+                    <span className="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">{founder.role}</span>
+                    <h3 className="type-heading mt-3 text-3xl">{founder.name}</h3>
+                    <p className="mt-3 max-w-md text-[0.9375rem] leading-relaxed text-white/85">
+                      Leading the vision and direction of the institution, alongside an advisory panel of academics and market professionals.
+                    </p>
+                  </figcaption>
+                </figure>
+              </AnimateOnScroll>
+
+              <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:col-span-7 lg:grid-cols-3">
+                {panel.map((p, i) => (
+                  <AnimateOnScroll
+                    as="li"
+                    key={p.name}
+                    animation="fade-up"
+                    delay={(i % 3) * 100}
+                    className="flex flex-col rounded-[1.5rem] border border-[#ECECEC] bg-white p-2.5"
+                  >
+                    <div className="relative aspect-square w-full overflow-hidden rounded-[1.1rem] bg-[#F5F5F3]">
+                      <Image src={p.image} alt={p.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px" quality={100} className="object-cover object-top" />
+                    </div>
+                    <div className="px-2 pb-2 pt-4">
+                      <h3 className="text-[0.9375rem] font-semibold leading-tight">{p.name}</h3>
+                      <p className="mt-1 text-xs leading-snug text-[#737373]">{p.role}</p>
+                    </div>
+                  </AnimateOnScroll>
+                ))}
+              </ul>
+            </div>
+          </Panel>
+
+          {/* ─── Disciplines ─── */}
+          <Panel id="disciplines" labelledBy="disciplines-heading">
+            <AnimateOnScroll animation="fade-up">
+              <SectionHeading
+                id="disciplines-heading"
+                label="Curricular disciplines"
+                title="Integrated areas of"
+                muted="expertise"
+                description="Derivion synthesises economics, technology, and consumer law into an actionable learning continuum."
+              />
+            </AnimateOnScroll>
+
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {disciplines.map((item, i) => (
+                <AnimateOnScroll
+                  as="li"
+                  key={item.name}
+                  animation="fade-up"
+                  delay={(i % 4) * 100}
+                  className="group flex flex-col rounded-[1.75rem] border border-[#ECECEC] bg-white p-2.5"
                 >
-                  {leaders[0].name}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#525252] leading-relaxed max-w-xl">
-                  Leading the vision and direction of the institution, alongside an advisory panel of academics and market professionals.
+                  <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[1.25rem] bg-[#F5F5F3]">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
+                    <span className="d-glass absolute left-3 top-3 rounded-full px-3 py-1.5 text-xs font-semibold text-black">
+                      {item.role}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+                    <h3 className="type-heading text-lg leading-snug">{item.name}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#737373]">{item.bio}</p>
+                    <p className="mt-auto pt-5 text-xs font-medium text-[#525252]">Derivion Academic Council</p>
+                  </div>
+                </AnimateOnScroll>
+              ))}
+            </ul>
+          </Panel>
+
+          {/* ─── Educational statement ─── */}
+          <section aria-labelledby="mission-heading" className="w-full py-2 sm:py-3">
+            <div className="d-container">
+              <AnimateOnScroll animation="fade-up" className="relative grid gap-10 overflow-hidden rounded-[2rem] bg-black px-5 py-10 text-white sm:rounded-[2.5rem] sm:px-10 sm:py-14 lg:grid-cols-12 lg:items-center">
+                <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#ED1654]/25 blur-3xl" />
+                <div className="relative lg:col-span-8">
+                  <Quote aria-hidden="true" className="h-10 w-10 text-[#A8FF24]" />
+                  <h2 id="mission-heading" className="type-heading mt-6 text-[1.5rem] leading-[1.3] sm:text-[2.25rem]">
+                    &ldquo;Modern financial education must not be confined to theoretical textbooks. In an era of instant digital payments, synthetic algorithms, and complex debt structures, learning must instill clear, actionable instincts.&rdquo;
+                  </h2>
+                  <p className="mt-8 flex flex-wrap items-center gap-3 text-sm text-white/70">
+                    <span className="rounded-full bg-[#ED1654] px-3 py-1 text-xs font-semibold text-white">Derivion</span>
+                    Educational mission &amp; purpose
+                  </p>
+                </div>
+
+                <div className="relative rounded-[1.5rem] border border-white/10 bg-white/[0.06] p-6 lg:col-span-4">
+                  <p className="text-sm font-semibold text-[#A8FF24]">Programme highlights</p>
+                  <dl className="mt-4 divide-y divide-white/10">
+                    {highlights.map((h) => (
+                      <div key={h.label} className="flex items-center justify-between gap-4 py-3 text-sm">
+                        <dt className="text-white/70">{h.label}</dt>
+                        <dd className="tabular font-semibold">{h.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </AnimateOnScroll>
+            </div>
+          </section>
+
+          {/* ─── Bottom CTA ─── */}
+          <Panel labelledBy="about-cta-heading">
+            <AnimateOnScroll animation="fade-up" className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-2xl">
+                <span className="d-label">Next step</span>
+                <h2 id="about-cta-heading" className="type-display mt-4 text-[2rem] sm:text-5xl">
+                  Experience the <span className="text-[#A3A3A3]">Derivion difference</span>
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-[#525252]">
+                  Connect with our team to learn more about upcoming cohorts and workshops.
                 </p>
               </div>
-            </div>
-
-            {/* Rest of the panel */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-              {leaders.slice(1).map((p) => (
-                <div
-                  key={p.name}
-                  className="bg-white border border-[#E6E6E6] rounded-2xl p-6 shadow-sm hover:border-[#ED1654] hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center gap-4"
-                >
-                  <div className="relative w-[140px] h-[140px] rounded-full overflow-hidden ring-4 ring-[#C20F42]/10 bg-[#F2F2F2]">
-                    <Image src={p.image} alt={p.name} fill sizes="140px" quality={100} className="object-cover" />
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="text-base font-bold text-[#111111] leading-tight">{p.name}</h3>
-                    <p className="text-xs text-[#C20F42] font-medium leading-snug">{p.role}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </AnimateOnScroll>
-        </section>
-
-        {/* ─── Academic Stewardship & Disciplines ─── */}
-        <section id="disciplines" className="w-full bg-[#F7F7F5] text-[#111111] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#D9D9D9]">
-          <AnimateOnScroll animation="fade-up" duration={700} className="max-w-7xl mx-auto space-y-10">
-            <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#C20F42]">
-                Curricular Disciplines
-              </span>
-              <h2
-                className="text-3xl sm:text-4xl font-medium tracking-tight text-[#111111]"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Integrated Areas of <span className="italic font-normal text-[#C20F42]">Expertise</span>
-              </h2>
-              <p className="text-xs sm:text-sm text-[#525252] max-w-lg">
-                Derivion synthesises economics, technology, and consumer law into an actionable learning continuum.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {disciplines.map((item, lIdx) => (
-                <div
-                  key={lIdx}
-                  className="bg-white border border-[#E6E6E6] rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#D1D1D1] transition-colors p-5 space-y-4 shadow-sm"
-                >
-                  <div className="space-y-3">
-                    <div className="relative w-full h-40 rounded-xl overflow-hidden bg-[#F2F2F2]">
-                      <Image
-                        src={item.image}
-                        alt={item.name}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="text-base font-bold text-[#111111]">{item.name}</h3>
-                      <p className="text-xs text-[#C20F42] font-medium leading-tight mt-0.5">
-                        {item.role}
-                      </p>
-                    </div>
-                    <p className="text-xs text-[#525252] leading-relaxed font-light">
-                      {item.bio}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-[#E6E6E6] text-[11px] text-[#111111] font-medium flex items-center gap-1">
-                    <span>Derivion Academic Council</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </AnimateOnScroll>
-        </section>
-
-        {/* ─── Educational Statement ─── */}
-        <section className="w-full bg-[#F7F7F5] text-[#111111] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#D9D9D9]">
-          <AnimateOnScroll animation="fade-up" duration={700} className="max-w-7xl mx-auto space-y-10">
-            <div className="bg-white text-[#111111] rounded-3xl p-6 sm:p-12 border border-[#E6E6E6] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm">
-              <div className="lg:col-span-8 space-y-4">
-                <Quote className="w-10 h-10 text-[#C20F42]" />
-                <h2
-                  className="text-xl sm:text-3xl font-medium tracking-tight text-[#111111] leading-snug"
-                  style={{ fontFamily: "var(--font-serif)" }}
-                >
-                  &ldquo;Modern financial education must not be confined to theoretical textbooks. In an era of instant digital payments, synthetic algorithms, and complex debt structures, learning must instill clear, actionable instincts.&rdquo;
-                </h2>
-                <div className="flex items-center gap-3 pt-2">
-                  <span className="px-2.5 py-1 bg-[#D6124B] text-white text-xs font-bold rounded">
-                    DERIVION
-                  </span>
-                  <span className="text-xs sm:text-sm font-semibold text-[#525252]">
-                    Educational Mission &amp; Purpose
-                  </span>
-                </div>
-              </div>
-
-              <div className="lg:col-span-4 p-6 rounded-2xl bg-[#F7F7F7] border border-[#E6E6E6] space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#C20F42]">
-                  Programme Highlights
+              <Link href="/contact" className="group inline-flex items-center gap-3 self-start text-sm font-semibold lg:self-auto">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black text-white transition-colors group-hover:bg-[#ED1654]">
+                  <ArrowUpRight aria-hidden="true" className="h-5 w-5" />
                 </span>
-                <div className="space-y-2 text-xs text-[#525252]">
-                  <div className="flex justify-between py-1.5 border-b border-[#E6E6E6]">
-                    <span>Structured Programmes</span>
-                    <span className="font-bold text-[#111111]">{programmeCount} Programmes</span>
-                  </div>
-                  <div className="flex justify-between py-1.5 border-b border-[#E6E6E6]">
-                    <span>Key Literacies</span>
-                    <span className="font-bold text-[#111111]">5 Core Pillars</span>
-                  </div>
-                  <div className="flex justify-between py-1.5 border-b border-[#E6E6E6]">
-                    <span>Programme Categories</span>
-                    <span className="font-bold text-[#C20F42]">{programmeCategoryCount}</span>
-                  </div>
-                  <div className="flex justify-between py-1.5">
-                    <span>Target Age Spectrum</span>
-                    <span className="font-bold text-[#111111]">9 to 18+ Years</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </AnimateOnScroll>
-        </section>
-
-        {/* ─── Bottom CTA ─── */}
-        <section className="w-full bg-[#F7F7F5] py-14 px-4 sm:px-8 text-[#111111] border-t border-[#D9D9D9]">
-          <AnimateOnScroll animation="fade-up" duration={700} className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="space-y-1">
-              <h2
-                className="text-2xl sm:text-3xl font-medium tracking-tight"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Experience the Derivion Difference
-              </h2>
-              <p className="text-xs sm:text-sm text-[#525252]">
-                Connect with our team to learn more about upcoming cohorts and workshops.
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              <Link
-                href="/contact"
-                className="px-7 py-3 rounded-full bg-[#D6124B] hover:bg-[#B50F40] text-white text-xs sm:text-sm font-semibold transition-all shadow-lg active:scale-95"
-              >
-                Get in Touch
+                Get in touch
               </Link>
-            </div>
-          </AnimateOnScroll>
-        </section>
+            </AnimateOnScroll>
+          </Panel>
+        </div>
       </main>
 
       <Footer />
