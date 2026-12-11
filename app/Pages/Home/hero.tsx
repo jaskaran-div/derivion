@@ -135,7 +135,6 @@ export default function Hero() {
     const controlClass =
         "d-glass flex h-11 w-11 items-center justify-center rounded-full text-black transition-transform hover:scale-105";
 
-    const avatars = ["/Home/sudhanshu%20(2).png", "/Home/nishant%20(2).png", "/Home/aaryan.png", "/Home/sonia.png"];
     const thumbs = PROGRAMMES.slice(0, 3);
     const partners = [
         { name: "Chandigarh University", logo: "/partners/chandigarh-university.png" },
@@ -158,20 +157,7 @@ export default function Hero() {
             />
 
             <div className="d-container relative pt-12 text-center sm:pt-16">
-                <div className="rise-in mx-auto inline-flex items-center gap-3 rounded-full border border-[#ECECEC] bg-white py-1.5 pl-1.5 pr-4 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.15)]">
-                    <span className="flex -space-x-2">
-                        {avatars.map((src) => (
-                            <span key={src} className="relative h-7 w-7 overflow-hidden rounded-full border-2 border-white bg-[#ECECEC]">
-                                <Image src={src} alt="" fill sizes="28px" className="object-cover object-top" />
-                            </span>
-                        ))}
-                    </span>
-                    <span className="text-[0.8125rem] font-medium text-[#404040]">
-                        <span className="font-semibold text-black">100%</span> Practitioner focus
-                    </span>
-                </div>
-
-                <h1 id="hero-heading" className="type-display rise-in mx-auto mt-8 max-w-5xl text-[2.875rem] [animation-delay:80ms] sm:text-7xl lg:text-[5.5rem]">
+                <h1 id="hero-heading" className="type-display rise-in mx-auto max-w-5xl text-[2.875rem] [animation-delay:80ms] sm:text-7xl lg:text-[5.5rem]">
                     Derivion
                     <span className="block text-[#A3A3A3]">Enabling trained risk</span>
                 </h1>
