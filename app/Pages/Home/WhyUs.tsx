@@ -56,7 +56,7 @@ function PillarsVisual() {
   const pillars = [
     { name: "Financial", h: "55%", tone: "bg-black text-white" },
     { name: "Digital", h: "68%", tone: "bg-white text-black" },
-    { name: "AI", h: "80%", tone: "bg-[#ED1654] text-white" },
+    { name: "AI", h: "80%", tone: "bg-[#C20F42] text-white" },
     { name: "Cyber", h: "68%", tone: "bg-white text-black" },
     { name: "Legal", h: "55%", tone: "bg-[#A8FF24] text-black" },
   ];
@@ -337,8 +337,8 @@ function MobileCarousel() {
                 <ItemVisual />
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <span className="text-xs font-medium text-[#737373]">
-                  <span className="tabular mr-2 text-[#ED1654]">0{i + 1}</span>
+                <span className="text-xs font-medium text-[#595959]">
+                  <span className="tabular mr-2 text-[#C20F42]">0{i + 1}</span>
                   {item.tag}
                 </span>
                 <h3 className="type-heading mt-2 text-xl">{item.title}</h3>

@@ -120,7 +120,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <p className="tabular mt-6 text-sm text-[#737373]">
+            <p className="tabular mt-6 text-sm text-[#595959]">
               {PROGRAMMES.length} programmes, 8 core literacies
             </p>
           </div>
@@ -138,7 +138,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="flex flex-col gap-6 border-t border-[#D9D9D9] pt-8 text-sm text-[#737373] sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-6 border-t border-[#D9D9D9] pt-8 text-sm text-[#595959] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <p>&copy; {new Date().getFullYear()} Derivion. All rights reserved.</p>
             <p>Mon–Fri: 10:30am–6:30pm</p>

@@ -144,7 +144,8 @@ body {
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
   white-space: nowrap;
 }
-.d-btn-primary { background: var(--d-market-pink); color: #fff; box-shadow: 0 10px 24px -10px rgba(237, 22, 84, 0.6); }
+/* Pink-ink fill: white text on Market Pink is only ~4:1, below AA for button-size text. */
+.d-btn-primary { background: var(--d-pink-ink); color: #fff; box-shadow: 0 10px 24px -10px rgba(194, 15, 66, 0.6); }
 .d-btn-primary:hover { background: var(--d-pink-press); }
 .d-btn-outline { border: 1px solid #D9D9D9; background: #fff; color: #000; }
 .d-btn-outline:hover { border-color: #000; }

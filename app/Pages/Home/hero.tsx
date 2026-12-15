@@ -198,6 +198,7 @@ export default function Hero() {
                         }}
                         onPause={() => setIsPlaying(false)}
                     >
+                        <track kind="captions" src="/Home/derivion-hero-video-1.vtt" srcLang="en" label="English" default />
                         Your browser does not support embedded videos.
                     </video>
 
