@@ -122,7 +122,7 @@ export const SERIES_PROGRAMMES: Programme[] = [
     coreReflex: "Understand the market, then place your first orders",
     tagline: "Your job-ready start in financial markets.",
     description:
-      "Your job-ready start in financial markets: understand how markets work and place your first orders with confidence. 8 modules, 16 credits and 160 learning hours online, with a live session every week.",
+      "Your job-ready start in financial markets: understand how markets work and place your first orders with confidence. 8 modules and 16 credits online, with a live session every week.",
     heroImage: "/programme/ifm.png",
     eligibility: "No formal entry requirements. Basic literacy, numeracy and English; no prior market knowledge needed",
     duration: "~16 weeks (160 learning hours)",
@@ -318,7 +318,7 @@ export const SERIES_PROGRAMMES: Programme[] = [
     coreReflex: "Read the economy, read the chart, test the plan",
     tagline: "Read the economy, read the chart, build a plan you can test.",
     description:
-      "Your job-ready path into trading and analysis: read the economy, read the chart, build a plan you can test. 12 modules, 24 credits and 240 learning hours online, with a live session every week.",
+      "Your job-ready path into trading and analysis: read the economy, read the chart, build a plan you can test. 12 modules and 24 credits online, with a live session every week.",
     heroImage: "/programme/itat.png",
     eligibility: "No formal entry requirements. Series 1, or equivalent market knowledge, is recommended",
     duration: "~24 weeks (240 learning hours)",
@@ -558,7 +558,7 @@ export const SERIES_PROGRAMMES: Programme[] = [
     coreReflex: "Price, hedge and think about rates like a professional",
     tagline: "How professionals price, hedge and think about rates.",
     description:
-      "Your job-ready path into derivatives and fixed income: how professionals price, hedge and think about rates. 10 modules, 20 credits and 200 learning hours online, with a live session every week.",
+      "Your job-ready path into derivatives and fixed income: how professionals price, hedge and think about rates. 10 modules and 20 credits online, with a live session every week.",
     heroImage: "/programme/ift-future-trading.png",
     eligibility: "No formal entry requirements. Series 1, or equivalent market knowledge, is recommended",
     duration: "~20 weeks (200 learning hours)",
@@ -770,7 +770,7 @@ export const SERIES_PROGRAMMES: Programme[] = [
     coreReflex: "Protect your capital, then protect your decisions",
     tagline: "Your job-ready edge for the trading desk.",
     description:
-      "Your job-ready edge for the trading desk: protect your capital, then protect your decisions. 8 modules, 16 credits and 160 learning hours online, with a live session every week.",
+      "Your job-ready edge for the trading desk: protect your capital, then protect your decisions. 8 modules and 16 credits online, with a live session every week.",
     heroImage: "/programme/irm.png",
     eligibility: "No formal entry requirements. Series 1, or equivalent market knowledge, is recommended; basic arithmetic for leverage and position sizing",
     duration: "~16 weeks (160 learning hours)",
