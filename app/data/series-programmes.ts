@@ -113,6 +113,8 @@ export const SERIES_PROGRAMMES: Programme[] = [
   series({
     id: "isft-series-1",
     slug: "isft-series-1-financial-markets-foundations-certificate",
+    openingSentence:
+      "ISFT-Series-1 is an online certificate for complete beginners on markets, asset classes, regulation and placing orders, taking about 16 weeks (160 learning hours).",
     title: "ISFT-Series-1: Financial Markets Foundations Certificate",
     shortTitle: "Financial Markets Foundations",
     brochure: "ISFT-Series-1 Financial Markets Foundations Certificate.pdf",
@@ -307,6 +309,8 @@ export const SERIES_PROGRAMMES: Programme[] = [
   series({
     id: "isft-series-2",
     slug: "isft-series-2-technical-analysis-and-trading-certificate",
+    openingSentence:
+      "ISFT-Series-2 is an online certificate for learners with basic market knowledge on economic data, central banks and technical analysis, taking about 24 weeks (240 learning hours).",
     title: "ISFT-Series-2: Technical Analysis & Trading Certificate",
     shortTitle: "Technical Analysis & Trading",
     brochure: "ISFT-Series-2 Technical Analysis & Trading Certificate.pdf",
@@ -545,6 +549,8 @@ export const SERIES_PROGRAMMES: Programme[] = [
   series({
     id: "isft-series-3",
     slug: "isft-series-3-derivatives-and-fixed-income-markets-certificate",
+    openingSentence:
+      "ISFT-Series-3 is an online certificate for learners with basic market knowledge on futures, bonds, yields and Indian government securities, taking about 20 weeks (200 learning hours).",
     title: "ISFT-Series-3: Derivatives & Fixed Income Markets Certificate",
     shortTitle: "Derivatives & Fixed Income Markets",
     brochure: "ISFT-Series-3 Derivatives & Fixed Income Markets Certificate.pdf",
@@ -755,6 +761,8 @@ export const SERIES_PROGRAMMES: Programme[] = [
   series({
     id: "isft-series-4",
     slug: "isft-series-4-trader-risk-and-mindset-certificate",
+    openingSentence:
+      "ISFT-Series-4 is an online certificate for learners who trade or plan to, on leverage, position sizing, trading plans and trading psychology, taking about 16 weeks (160 learning hours).",
     title: "ISFT-Series-4: Trader Risk & Mindset Certificate",
     shortTitle: "Trader Risk & Mindset",
     brochure: "ISFT-Series-4 Trader Risk & Mindset Certificate.pdf",

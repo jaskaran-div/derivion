@@ -31,7 +31,7 @@ const stats = [
 // Entries without a logo show the institution name instead.
 const academicPartners: { name: string; logo?: string }[] = [
     { name: "Chandigarh University", logo: "/partners/chandigarh-university.png" },
-    { name: "Jaipuria Institute of Management", logo: "/partners/jaipuria.png" },
+    { name: "Jaipuria University", logo: "/partners/jaipuria.png" },
     { name: "DOLA", logo: "/partners/dola.png" },
     { name: "Zenithwave Capital", logo: "/partners/zenithwave-capital.png" },
     { name: "ZISHI", logo: "/partners/zishi.png" },

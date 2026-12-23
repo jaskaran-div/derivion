@@ -48,7 +48,8 @@ export function createPageMetadata(
   title: string,
   description: string,
   pathname: string,
-  image = DEFAULT_SOCIAL_IMAGE,
+  /** null: the route has its own opengraph-image / twitter-image file. */
+  image: string | null = DEFAULT_SOCIAL_IMAGE,
 ): Metadata {
   const completeTitle = `${title} | ${SITE_NAME}`;
 
@@ -65,13 +66,13 @@ export function createPageMetadata(
       locale: "en_IN",
       title: completeTitle,
       description,
-      images: [{ url: image, alt: title }],
+      ...(image ? { images: [{ url: image, alt: title }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: completeTitle,
       description,
-      images: [image],
+      ...(image ? { images: [image] } : {}),
     },
   };
 }

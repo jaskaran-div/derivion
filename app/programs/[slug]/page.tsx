@@ -52,7 +52,7 @@ export async function generateMetadata({
       seo?.title ?? programme.title,
       seo?.description ?? programme.description,
       `/programs/${programme.slug}`,
-      programme.heroImage,
+      null,
     ),
     robots: {
       index: true,

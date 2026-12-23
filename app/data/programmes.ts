@@ -33,6 +33,8 @@ export interface Programme {
   targetAge: string;
   coreReflex: string;
   tagline: string;
+  /** Plain first sentence of the page intro: what it is, for whom, length and mode. */
+  openingSentence?: string;
   description: string;
   heroImage: string;
   format: string;
@@ -79,6 +81,8 @@ export const PROGRAMMES: Programme[] = [
   {
     id: "sprout-literacy",
     slug: "sprout-literacy",
+    openingSentence:
+      "Sprout Literacy is a 3-hour hybrid programme for children aged 9 to 11 on money, digital, AI, cyber and legal literacy.",
     title: "Sprout Literacy",
     shortTitle: "Sprout Literacy",
     brochure: "ISFT sprout.pdf",
@@ -272,6 +276,8 @@ export const PROGRAMMES: Programme[] = [
   {
     id: "bloom-literacy",
     slug: "bloom-literacy",
+    openingSentence:
+      "Bloom Literacy is a 4-hour hybrid programme for teenagers aged 11 to 14 on money, digital, AI, cyber and legal literacy.",
     title: "Bloom Literacy",
     shortTitle: "Bloom Literacy",
     brochure: "ISFT bloom.pdf",
@@ -466,6 +472,8 @@ export const PROGRAMMES: Programme[] = [
   {
     id: "harvest-literacy",
     slug: "harvest-literacy",
+    openingSentence:
+      "Harvest Literacy is a 6.5-hour hybrid course for adults aged 18+ in India on personal finance, credit, fraud and legal recourse.",
     title: "Harvest Literacy",
     shortTitle: "Harvest Literacy",
     brochure: "ISFT Harvest Literacy (Adults).pdf",
@@ -1047,6 +1055,8 @@ export const PROGRAMMES: Programme[] = [
   {
     id: "isft-award-in-introduction-to-financial-trading",
     slug: "isft-award-in-introduction-to-financial-trading",
+    openingSentence:
+      "The ISFT Award in Introduction to Financial Trading is an online, self-paced award for beginners on how markets work, the main trading instruments and placing orders, typically completed in 4 to 8 weeks.",
     title: "ISFT Award in Introduction to Financial Trading",
     shortTitle: "Introduction to Financial Trading",
     brochure: "ISFT-Award in Introduction to Financial Trading.pdf",

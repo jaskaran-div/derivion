@@ -13,6 +13,7 @@ export const metadata = createPageMetadata(
   "About Us — Financial Literacy & Trading Education",
   "Learn how Derivion teaches financial literacy, digital payment safety, AI and deepfake awareness, financial markets and risk management to children, teenagers and adults.",
   "/about",
+  null,
 );
 
 export default function AboutUsPage() {

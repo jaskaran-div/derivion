@@ -187,6 +187,7 @@ export default function ProgramDetailClient({
                 </h1>
 
                 <p className="rise-in mt-6 max-w-2xl text-base leading-relaxed text-[#525252] [animation-delay:160ms] sm:text-lg">
+                  {programme.openingSentence && <>{programme.openingSentence} </>}
                   {programme.description}
                 </p>
 
