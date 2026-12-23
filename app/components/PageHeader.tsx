@@ -43,7 +43,9 @@ export default function PageHeader({
           )}
           <h1 className={`type-display rise-in text-[2.5rem] [animation-delay:100ms] sm:text-6xl lg:text-7xl ${label ? "mt-4" : "mt-8 sm:mt-10"}`}>
             {title}
-            {muted && <span className="block text-[#A3A3A3]">{muted}</span>}
+            {/* Real space so the heading text reads "modern markets", not
+                "modernmarkets"; the block span still starts a new line. */}
+            {muted && <>{" "}<span className="block text-[#A3A3A3]">{muted}</span></>}
           </h1>
           {description && (
             <div className={`rise-in mt-6 max-w-2xl text-base leading-relaxed text-[#525252] [animation-delay:160ms] sm:text-lg ${centered ? "mx-auto" : ""}`}>

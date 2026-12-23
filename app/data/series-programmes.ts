@@ -131,6 +131,7 @@ export const SERIES_PROGRAMMES: Programme[] = [
       { value: "~16 weeks", label: "Typical duration" },
     ],
     overview: [
+      "ISFT-Series-1 is for complete beginners: you need basic literacy, numeracy and English, but no finance background, trading account or prior market knowledge. Across eight modules you learn how equities, bonds, currencies and commodities work, how exchanges, brokers, clearing houses and regulators such as SEBI fit together, and how to place an order with a sensible position size and stop-loss on a demo account. By the end you can compare two asset classes using real market data. It is the broad foundation of the Series: Series 2 goes deeper into economic data and charts, Series 3 into futures and bonds, and Series 4 into risk control and trader psychology.",
       "One complete programme that takes you from how shares, currencies, commodities and bonds work, who takes part and how regulation protects traders, to placing and managing orders with sensible risk limits.",
       "It is the practical base employers look for in entry-level market roles, built for true beginners: no finance background or trading account is needed, and practice uses demo accounts.",
       "Study at about 10 hours a week including the live session. Most learners finish in around 16 weeks, and a new batch starts on the 1st of every month.",
@@ -278,6 +279,26 @@ export const SERIES_PROGRAMMES: Programme[] = [
         answer:
           "That is what it is built for: the practical skills employers look for in entry-level trading support, broking, investor-services support and markets operations roles. Hiring decisions rest with employers, so no course can guarantee a job.",
       },
+      {
+        question: "Which markets does Series 1 cover?",
+        answer:
+          "Equities, bonds, currencies and commodities, including energy, with an introduction to futures and options in Module 8. Examples cover Indian markets such as the NSE and BSE alongside global markets.",
+      },
+      {
+        question: "Does Series 1 cover market regulation?",
+        answer:
+          "Yes. Module 4 explains how exchanges, regulators and clearing houses interact, the role of regulators such as SEBI, the FCA and the SEC, and why regulation matters for market confidence and stability.",
+      },
+      {
+        question: "What do I produce for the two Series 1 projects?",
+        answer:
+          "Project 1 is a 400–600 word trading scenario in which you place and justify an order and risk plan: order type, position size, stop-loss level and risk approach. Project 2 is an 800–1,200 word report comparing two asset classes using real, recent market data.",
+      },
+      {
+        question: "Should I take Series 1 before the other Series?",
+        answer:
+          "Yes, if you are new to markets. Series 2, 3 and 4 each recommend Series 1, or equivalent market knowledge, before you start.",
+      },
       ASSESSMENT_FAQ,
       CERTIFICATION_FAQ,
       CONTACT_FAQ,
@@ -304,6 +325,7 @@ export const SERIES_PROGRAMMES: Programme[] = [
       { value: "~24 weeks", label: "Typical duration" },
     ],
     overview: [
+      "ISFT-Series-2 is for learners who already know how markets work, ideally through Series 1, and now want to analyse them. The first four modules show how GDP, inflation and employment data, central banks such as the RBI and the US Federal Reserve, and scheduled news releases move prices. The next eight build chart skills, from candlesticks, support and resistance and trends to Fibonacci, moving averages, RSI, MACD and Market Profile. By the end you can build a news-trading plan around a real release and back five annotated charts with a written report. It is the longest of the four Series, at 12 modules and 240 learning hours, and the one built around market analysis.",
       "One complete programme: you learn how economic data and central banks move markets, then master the chart, from candlesticks and trends to indicators and market profile, and finish by building and testing a full trade plan.",
       "These are the practical skills employers look for in analyst and trading roles. Chart-reading skills transfer directly across equities, FX, commodities and futures markets.",
       "Study at about 10 hours a week including the live session. Most learners finish in around 24 weeks, and a new batch starts on the 1st of every month.",
@@ -496,6 +518,25 @@ export const SERIES_PROGRAMMES: Programme[] = [
         question: "How heavy is the workload?",
         answer: "About 10 hours a week over 24 weeks, with the heaviest weeks in the chart-analysis modules.",
       },
+      {
+        question: "Does Series 2 cover fundamental analysis as well as charts?",
+        answer:
+          "Yes. Modules 1–4 cover economic indicators, central banks, monetary policy and news trading. Modules 5–12 cover technical analysis.",
+      },
+      {
+        question: "Which technical tools does Series 2 teach?",
+        answer:
+          "Candlestick and reversal patterns, support and resistance, trendlines, channels and wedges, classical chart patterns, Fibonacci retracement and extension, simple and exponential moving averages, Bollinger Bands, RSI and MACD, Market Profile, Volatility Time Bands and Range Deviation Pivots.",
+      },
+      {
+        question: "What do I produce for the two Series 2 projects?",
+        answer:
+          "Project 1 is an 800–1,200 word news-trading plan built from a real, scheduled economic release, followed by an evaluation of how it played out. Project 2 is a portfolio of five annotated charts across different markets and timeframes, backed by a 1,500–2,000 word report.",
+      },
+      {
+        question: "Do the chart skills apply to one market only?",
+        answer: "No. The programme is market-agnostic: chart-reading skills transfer across equities, FX, commodities and futures markets.",
+      },
       ASSESSMENT_FAQ,
       CERTIFICATION_FAQ,
       CONTACT_FAQ,
@@ -522,6 +563,7 @@ export const SERIES_PROGRAMMES: Programme[] = [
       { value: "~20 weeks", label: "Typical duration" },
     ],
     overview: [
+      "ISFT-Series-3 is for learners who know the basics of markets, ideally through Series 1, and want to work with derivatives and fixed income. The first four modules cover futures: contract specification, pricing and basis, initial and maintenance margin, hedging and spread trading. The next six cover bonds: coupon and maturity, duration, credit ratings, yields and the yield curve, a full module on Indian government securities and RBI Retail Direct, and bond futures. By the end you can construct and justify a futures hedge and analyse a bond market scenario in writing. Unlike the other Series, it is built around instruments and interest rates, taught through worked examples and simple formulas.",
       "One complete programme: you learn how futures are priced, margined and used to hedge risk, then how bonds work, how yields and prices move, how the Indian government securities market operates, and how bond futures and yield curve trades are built.",
       "These are the skills treasury, fixed income and derivatives desks look for. Mechanics come first, contract specification, pricing and margin before strategy, so every later decision rests on solid ground.",
       "Study at about 10 hours a week including the live session. Most learners finish in around 20 weeks, and a new batch starts on the 1st of every month.",
@@ -686,6 +728,21 @@ export const SERIES_PROGRAMMES: Programme[] = [
         answer: "No. It covers bonds in general, with a full module on the Indian government securities market.",
       },
       {
+        question: "Are futures and bonds taught separately in Series 3?",
+        answer:
+          "Futures come first, in Modules 1–4, and bonds follow in Modules 5–10. The final module brings them together: how bond futures are priced and used to hedge interest rate risk.",
+      },
+      {
+        question: "Does Series 3 explain how to buy Indian government securities?",
+        answer:
+          "Yes. Module 9 covers the Reserve Bank of India’s role in the G-Sec market, T-Bills and dated securities, the RBI Retail Direct platform and the process a retail investor follows.",
+      },
+      {
+        question: "What do I produce for the two Series 3 projects?",
+        answer:
+          "Project 1 is an 800–1,200 word futures scenario report in which you construct a hedge, calculate its initial margin and justify the decision. Project 2 is a 1,500–2,000 word report analysing a bond market scenario and justifying a trading or hedging approach.",
+      },
+      {
         question: "Will this help me get a job?",
         answer:
           "It is built for that: the practical skills employers look for in treasury, fixed income and derivatives support roles. Hiring decisions rest with employers, so no course can guarantee a job.",
@@ -716,6 +773,7 @@ export const SERIES_PROGRAMMES: Programme[] = [
       { value: "~16 weeks", label: "Typical duration" },
     ],
     overview: [
+      "ISFT-Series-4 is for learners who trade or plan to, ideally after Series 1, and want to control their own risk and behaviour rather than learn another way to analyse markets. The first four modules work with real numbers: leverage ratios, margin, risk per trade, position sizing, a documented trading plan, and stop-losses, scaling out and hedging. The last four cover trading emotions, cognitive biases such as loss aversion and herd behaviour, visualisation and self-talk, goal setting and P&L pitfalls. By the end you can size a trade, write and follow a plan, and review your own decisions in a reflective journal. It is the one Series focused on the trader rather than the market.",
       "Most trading losses come from poor risk control and poor behaviour, not poor analysis.",
       "This one complete programme teaches you to control leverage, set loss limits and size every trade, then to recognise and manage the emotions and biases that undermine decisions: the discipline trading desks look for.",
       "It teaches a trader's own risk: leverage, position size and loss limits. It does not cover the credit or market risk work done in banks. Study at about 10 hours a week; most learners finish in around 16 weeks.",
@@ -845,6 +903,24 @@ export const SERIES_PROGRAMMES: Programme[] = [
       },
       { question: "Is this therapy or coaching?", answer: "No. It is education about behaviour and decision-making in trading." },
       { question: "Do I need trading experience?", answer: "No, but the programme is most useful if you trade or plan to." },
+      {
+        question: "What maths does Series 4 need?",
+        answer: "Basic arithmetic. The risk modules include worked calculations of leverage ratios, margin, risk per trade and position size.",
+      },
+      {
+        question: "Which biases does Series 4 cover?",
+        answer:
+          "Confirmation bias, loss aversion and herd behaviour, and how biases shared by many traders can contribute to trends, bubbles and crashes, using historical case studies.",
+      },
+      {
+        question: "What do I produce for the two Series 4 projects?",
+        answer:
+          "Project 1 is a 1,000–1,500 word report recommending a stop-loss, scaling-out or hedging approach for a given trading scenario. Project 2 is a 1,000–1,200 word reflective journal on your own emotional responses, goals, execution and P&L pitfalls.",
+      },
+      {
+        question: "Does Series 4 teach chart reading?",
+        answer: "No. It focuses on risk control and decision-making. Chart reading and market analysis are covered in Series 2.",
+      },
       {
         question: "Will this help me get a job?",
         answer:

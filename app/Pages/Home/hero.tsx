@@ -158,7 +158,7 @@ export default function Hero() {
 
             <div className="d-container relative pt-12 text-center sm:pt-16">
                 <h1 id="hero-heading" className="type-display rise-in mx-auto max-w-5xl text-[2.875rem] [animation-delay:80ms] sm:text-7xl lg:text-[5.5rem]">
-                    Derivion
+                    Derivion{" "}
                     <span className="block text-[#A3A3A3]">Enabling trained risk</span>
                 </h1>
 

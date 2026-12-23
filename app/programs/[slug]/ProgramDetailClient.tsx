@@ -44,7 +44,6 @@ export default function ProgramDetailClient({
   >[];
 }) {
   const [activeModuleIndex, setActiveModuleIndex] = useState(0);
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [isBrochureFormOpen, setIsBrochureFormOpen] = useState(false);
   const [brochureLead, setBrochureLead] = useState({ fullName: "", email: "", phone: "", consent: "" as ConsentRole | "" });
   const [isSubmittingBrochureLead, setIsSubmittingBrochureLead] = useState(false);
@@ -632,39 +631,27 @@ export default function ProgramDetailClient({
 
               <div className="lg:col-span-8">
                 <ul className="divide-y divide-[#ECECEC] border-y border-[#ECECEC]">
-                  {programme.faqs.map((faq, fIdx) => {
-                    const open = openFaqIndex === fIdx;
-                    return (
-                      <li key={fIdx}>
-                        <button
-                          type="button"
-                          onClick={() => setOpenFaqIndex(open ? null : fIdx)}
-                          aria-expanded={open}
-                          aria-controls={`faq-answer-${programme.slug}-${fIdx}`}
-                          className="flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold sm:text-lg"
-                        >
+                  {/* Native details/summary: every answer is in the HTML, the
+                      shared name keeps one open at a time, and it works
+                      without JavaScript. */}
+                  {programme.faqs.map((faq, fIdx) => (
+                    <li key={fIdx}>
+                      <details name={`faq-${programme.slug}`} open={fIdx === 0} className="group">
+                        <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-base font-semibold sm:text-lg [&::-webkit-details-marker]:hidden">
                           <span>{faq.question}</span>
-                          <span
-                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
-                              open ? "bg-black text-white" : "bg-[#F5F5F3] text-black"
-                            }`}
-                          >
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5F5F3] text-black transition-colors group-open:bg-black group-open:text-white">
                             <ChevronDown
                               aria-hidden="true"
-                              className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+                              className="h-4 w-4 transition-transform duration-200 group-open:rotate-180"
                             />
                           </span>
-                        </button>
-                        <div
-                          id={`faq-answer-${programme.slug}-${fIdx}`}
-                          hidden={!open}
-                          className="max-w-3xl pb-6 pr-12 text-[0.9375rem] leading-relaxed text-[#525252]"
-                        >
+                        </summary>
+                        <div className="max-w-3xl pb-6 pr-12 text-[0.9375rem] leading-relaxed text-[#525252]">
                           {faq.answer}
                         </div>
-                      </li>
-                    );
-                  })}
+                      </details>
+                    </li>
+                  ))}
                 </ul>
 
                 {programme.category === "ISFT Awards" && (

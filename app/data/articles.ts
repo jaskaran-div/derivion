@@ -453,7 +453,7 @@ export const ARTICLES: Article[] = [
         blocks: [
           {
             type: "p",
-            text: "The [ISFT Award in Introduction to Risk Management](/programs/isft-award-in-introduction-to-risk-management) covers leverage and margin, money management and building a written trading plan. The [ISFT Award in Introduction to Futures Trading](/programs/isft-award-in-introduction-to-futures-trading) covers futures pricing, margin and hedging.",
+            text: "The [ISFT-Series-4: Trader Risk & Mindset Certificate](/programs/isft-series-4-trader-risk-and-mindset-certificate) covers leverage and margin, risk and money management and building a written trading plan. The [ISFT-Series-3: Derivatives & Fixed Income Markets Certificate](/programs/isft-series-3-derivatives-and-fixed-income-markets-certificate) covers futures pricing, margin and hedging.",
           },
         ],
       },
@@ -461,11 +461,11 @@ export const ARTICLES: Article[] = [
     sources: [
       { title: "Updated SEBI study: 93% of individual traders incurred losses in equity F&O between FY22 and FY24", publisher: "Securities and Exchange Board of India", url: "https://www.sebi.gov.in/media-and-notifications/press-releases/sep-2024/updated-sebi-study-reveals-93-of-individual-traders-incurred-losses-in-equity-fando-between-fy22-and-fy24-aggregate-losses-exceed-1-8-lakh-crores-over-three-years_86906.html" },
     ],
-    relatedProgrammes: ["isft-award-in-introduction-to-risk-management", "isft-award-in-introduction-to-futures-trading"],
+    relatedProgrammes: ["isft-series-4-trader-risk-and-mindset-certificate", "isft-series-3-derivatives-and-fixed-income-markets-certificate"],
     cta: {
-      text: "The ISFT Award in Introduction to Risk Management is an online, self-paced Level 3 award accredited by OCN London.",
-      label: "Explore the Risk Management award",
-      href: "/programs/isft-award-in-introduction-to-risk-management",
+      text: "The ISFT-Series-4: Trader Risk & Mindset Certificate is an 8-module online programme, certified through OCN London and ISFT.",
+      label: "Explore the Trader Risk & Mindset certificate",
+      href: "/programs/isft-series-4-trader-risk-and-mindset-certificate",
     },
     financialDisclaimer: true,
     reviewer: null,
@@ -583,7 +583,7 @@ export const ARTICLES: Article[] = [
         blocks: [
           {
             type: "p",
-            text: "The [ISFT Award in Introduction to Trading Government Bonds](/programs/isft-award-in-introduction-to-trading-government-bonds) covers bond pricing, yield curves, Indian government securities and bond futures over six units.",
+            text: "The [ISFT-Series-3: Derivatives & Fixed Income Markets Certificate](/programs/isft-series-3-derivatives-and-fixed-income-markets-certificate) covers bond pricing, yield curves, Indian government securities and bond futures.",
           },
         ],
       },
@@ -594,11 +594,11 @@ export const ARTICLES: Article[] = [
       { title: "RBI Retail Direct portal", publisher: "Reserve Bank of India", url: "https://rbiretaildirect.org.in" },
       { title: "Your simple guide to the Indian debt market", publisher: "National Institute of Securities Markets", url: "https://www.nism.ac.in/your-simple-guide-to-the-indian-debt-market-how-to-learn-more/" },
     ],
-    relatedProgrammes: ["isft-award-in-introduction-to-trading-government-bonds", "isft-award-in-introduction-to-financial-markets"],
+    relatedProgrammes: ["isft-series-3-derivatives-and-fixed-income-markets-certificate", "isft-award-in-introduction-to-financial-markets"],
     cta: {
-      text: "The ISFT Award in Introduction to Trading Government Bonds is a six-unit online Level 3 award accredited by OCN London.",
-      label: "Explore the Government Bonds award",
-      href: "/programs/isft-award-in-introduction-to-trading-government-bonds",
+      text: "The ISFT-Series-3: Derivatives & Fixed Income Markets Certificate is a 10-module online programme with a full module on Indian government securities, certified through OCN London and ISFT.",
+      label: "Explore the Derivatives & Fixed Income certificate",
+      href: "/programs/isft-series-3-derivatives-and-fixed-income-markets-certificate",
     },
     financialDisclaimer: true,
     reviewer: null,
@@ -693,7 +693,7 @@ export const ARTICLES: Article[] = [
           },
           {
             type: "p",
-            text: "Derivion’s [Applied Financial Markets Trading](/programs/isft-award-in-applied-financial-markets-trading) award focuses on fundamental analysis and trading around scheduled news. The [Introduction to Technical Analysis in Trading](/programs/isft-certificate-in-introduction-to-technical-analysis-in-trading) certificate covers chart reading, patterns and indicators. Both pair with the [Risk Management](/programs/isft-award-in-introduction-to-risk-management) award.",
+            text: "Derivion’s [Applied Financial Markets Trading](/programs/isft-award-in-applied-financial-markets-trading) award focuses on fundamental analysis and trading around scheduled news. The [Technical Analysis & Trading](/programs/isft-series-2-technical-analysis-and-trading-certificate) certificate covers chart reading, patterns and indicators. Both pair with the [Trader Risk & Mindset](/programs/isft-series-4-trader-risk-and-mindset-certificate) certificate.",
           },
         ],
       },
@@ -701,8 +701,8 @@ export const ARTICLES: Article[] = [
     sources: [],
     relatedProgrammes: [
       "isft-award-in-applied-financial-markets-trading",
-      "isft-certificate-in-introduction-to-technical-analysis-in-trading",
-      "isft-award-in-introduction-to-risk-management",
+      "isft-series-2-technical-analysis-and-trading-certificate",
+      "isft-series-4-trader-risk-and-mindset-certificate",
     ],
     cta: {
       text: "Not sure which award fits your experience? Our admissions team can talk you through the options.",

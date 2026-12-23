@@ -39,10 +39,11 @@ export function OrganizationJsonLd() {
           logo: absoluteUrl(ORGANIZATION.logo),
           email: ORGANIZATION.email,
           telephone: ORGANIZATION.telephone,
-          address: {
+          founder: { "@type": "Person", name: ORGANIZATION.founder },
+          address: ORGANIZATION.addresses.map((address) => ({
             "@type": "PostalAddress",
-            ...ORGANIZATION.address,
-          },
+            ...address,
+          })),
           contactPoint: {
             "@type": "ContactPoint",
             contactType: "admissions",
@@ -93,6 +94,39 @@ const AUDIENCE_AGES: Partial<Record<string, { min: number; max?: number }>> = {
   "harvest-literacy": { min: 18 },
 };
 
+// Total study hours as an ISO 8601 duration, taken from the page's duration
+// (e.g. "~16 weeks (160 learning hours)", "6.5 Hours (...)") or, failing that,
+// its total qualification time stat. Week ranges alone give no workload.
+function courseWorkload(programme: Programme): string | undefined {
+  const sources = [
+    programme.duration,
+    programme.stats.find((stat) => stat.label === "TQT")?.value ?? "",
+  ];
+  for (const source of sources) {
+    const match = source.match(/(\d+(?:\.\d+)?)\s*(?:learning\s+)?(?:hours|hrs)\b/i);
+    if (match) {
+      const hours = Number(match[1]);
+      const whole = Math.floor(hours);
+      const minutes = Math.round((hours - whole) * 60);
+      return `PT${whole}H${minutes ? `${minutes}M` : ""}`;
+    }
+  }
+  return undefined;
+}
+
+// Only ISFT qualifications name a credential on the page; literacy
+// programmes do not, so they get none.
+function credentialAwarded(programme: Programme) {
+  if (programme.category !== "ISFT Awards" && programme.category !== "ISFT Series") {
+    return undefined;
+  }
+  return {
+    "@type": "EducationalOccupationalCredential",
+    name: programme.title,
+    credentialCategory: programme.category === "ISFT Series" ? "Certificate" : "Award",
+  };
+}
+
 // Describes only what the programme page itself shows. Fees and cohort dates
 // are not published, so no offers or schedule are included.
 export function CourseJsonLd({ programme }: { programme: Programme }) {
@@ -100,6 +134,8 @@ export function CourseJsonLd({ programme }: { programme: Programme }) {
   const isOnline = programme.format.toLowerCase().startsWith("online");
   const level = programme.stats.find((stat) => stat.label === "Qualification");
   const ages = AUDIENCE_AGES[programme.slug];
+  const workload = courseWorkload(programme);
+  const credential = credentialAwarded(programme);
 
   return (
     <JsonLd
@@ -112,7 +148,12 @@ export function CourseJsonLd({ programme }: { programme: Programme }) {
         url,
         image: absoluteUrl(programme.heroImage),
         inLanguage: "en",
-        provider: { "@id": ORGANIZATION_ID },
+        provider: {
+          "@type": "Organization",
+          name: SITE_NAME,
+          sameAs: SITE_URL,
+        },
+        ...(credential ? { educationalCredentialAwarded: credential } : {}),
         ...(level ? { educationalLevel: level.value } : {}),
         ...(ages
           ? {
@@ -131,8 +172,39 @@ export function CourseJsonLd({ programme }: { programme: Programme }) {
         })),
         hasCourseInstance: {
           "@type": "CourseInstance",
-          courseMode: isOnline ? "Online" : "Blended",
+          courseMode: isOnline ? "Online" : "Hybrid",
+          ...(workload ? { courseWorkload: workload } : {}),
         },
+      }}
+    />
+  );
+}
+
+// Built from the same faqs array the page renders, so the markup always
+// matches the visible questions and answers.
+export function FaqPageJsonLd({
+  faqs,
+  pathname,
+}: {
+  faqs: { question: string; answer: string }[];
+  pathname: string;
+}) {
+  if (faqs.length === 0) return null;
+
+  const url = absoluteUrl(pathname);
+
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        url,
+        mainEntity: faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
       }}
     />
   );

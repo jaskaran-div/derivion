@@ -41,6 +41,46 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Old URLs that Google still requests. The five retired ISFT awards now live
+  // on inside the ISFT Series certificates, so each points to the Series that
+  // covers the same modules.
+  async redirects() {
+    return [
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/programme", destination: "/programs", permanent: true },
+      {
+        source: "/grid-blog",
+        destination: "https://blog.derivionacademy.in/",
+        permanent: true,
+      },
+      { source: "/programs/isft-", destination: "/programs", permanent: true },
+      {
+        source: "/programs/isft-award-in-introduction-to-behavioural-psychology-in-trading",
+        destination: "/programs/isft-series-4-trader-risk-and-mindset-certificate",
+        permanent: true,
+      },
+      {
+        source: "/programs/isft-award-in-introduction-to-risk-management",
+        destination: "/programs/isft-series-4-trader-risk-and-mindset-certificate",
+        permanent: true,
+      },
+      {
+        source: "/programs/isft-award-in-introduction-to-trading-government-bonds",
+        destination: "/programs/isft-series-3-derivatives-and-fixed-income-markets-certificate",
+        permanent: true,
+      },
+      {
+        source: "/programs/isft-award-in-introduction-to-futures-trading",
+        destination: "/programs/isft-series-3-derivatives-and-fixed-income-markets-certificate",
+        permanent: true,
+      },
+      {
+        source: "/programs/isft-certificate-in-introduction-to-technical-analysis-in-trading",
+        destination: "/programs/isft-series-2-technical-analysis-and-trading-certificate",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

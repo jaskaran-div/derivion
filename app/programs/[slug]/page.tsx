@@ -12,7 +12,7 @@ import { PROGRAMME_SEO } from "@/app/data/programme-seo";
 import { PROGRAMME_ASSESSMENT } from "@/app/data/programme-assessment";
 import { getVisibleArticles } from "@/app/data/articles";
 import ProgramDetailClient from "./ProgramDetailClient";
-import { BreadcrumbJsonLd, CourseJsonLd } from "@/app/components/JsonLd";
+import { BreadcrumbJsonLd, CourseJsonLd, FaqPageJsonLd } from "@/app/components/JsonLd";
 import { createPageMetadata } from "@/app/lib/seo";
 
 interface Props {
@@ -121,6 +121,7 @@ export default async function ProgramPage({ params }: Props) {
         ]}
       />
       <CourseJsonLd programme={programme} />
+      <FaqPageJsonLd faqs={programme.faqs} pathname={`/programs/${programme.slug}`} />
       <ProgramDetailClient
         programme={programme}
         relatedProgrammes={relatedProgrammes}

@@ -15,18 +15,28 @@ export const ORGANIZATION = {
   // Trading name used on the course brochures, LinkedIn and YouTube.
   alternateName: "ISFT by Derivion",
   email: "info@derivion.in",
-  telephone: "+91-70560-57913",
+  telephone: "+91 70560 57913",
   logo: "/Home/derivion-logo.png",
-  address: {
-    streetAddress: "Plot No 42, Phase IV, Sector 18, Sarhol",
-    addressLocality: "Gurugram",
-    addressRegion: "Haryana",
-    postalCode: "122015",
-    addressCountry: "IN",
-  },
+  founder: "Ratender Dhull",
+  addresses: [
+    {
+      streetAddress: "Plot No 42, Phase IV, Sector 18, Sarhol",
+      addressLocality: "Gurugram",
+      addressRegion: "Haryana",
+      postalCode: "122015",
+      addressCountry: "IN",
+    },
+    {
+      streetAddress: "Office 3A:1, Rathbone House, Dexter House",
+      addressLocality: "Croydon",
+      postalCode: "CR0 1BT",
+      addressCountry: "GB",
+    },
+  ],
   sameAs: [
     "https://www.linkedin.com/company/derivion-international/",
     "https://www.youtube.com/@DerivionInternational",
+    "https://isftglobal.com",
   ],
 };
 
