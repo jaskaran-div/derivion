@@ -47,6 +47,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/home", destination: "/", permanent: true },
+      { source: "/isft-testimonials", destination: "/", permanent: true },
       { source: "/programme", destination: "/programs", permanent: true },
       {
         source: "/grid-blog",
